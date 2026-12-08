@@ -30,12 +30,12 @@ export function RegisterForm() {
   type UserDefaultValues = z.infer<typeof userRegistrationSchema>;
 
   const defaultValues: UserDefaultValues = {
-    name: "Mir ",
-    email: "mir@gmail.com",
-    phone: "01912345670",
-    role: "CUSTOMER",
-    password: "@User123456",
-    confirmPassword: "@User123456",
+    name: "",
+    email: "",
+    phone: "",
+    role: "",
+    password: "",
+    confirmPassword: "",
   };
 
   const { mutate: registration, isPending: registrationPending } = useRegistration();
