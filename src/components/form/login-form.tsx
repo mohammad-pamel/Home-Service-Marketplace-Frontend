@@ -126,110 +126,6 @@ export default function LoginForm() {
         },
       });
 
-      
-// login(loginData, {
-//   onSuccess: async () => {
-//     try {
-//       // Login successful, fetch fresh user information
-//       // const response = await queryClient.fetchQuery({
-//       //   queryKey: ["user"],
-//       //   queryFn: getMe,
-//       //   staleTime: 0,
-//       // });
-
-// //       const response = await queryClient.fetchQuery({
-// //   queryKey: ["user"],
-// //   queryFn: getMe,
-// //   staleTime: 60 * 1000,
-// // });
-
-// const role = response?.data?.role;
-
-// const dashboardRoute = {
-//   SUPER_ADMIN: "/admin",
-//   ADMIN: "/admin",
-//   PROVIDER: "/provider",
-//   CUSTOMER: "/customer",
-// };
-
-// const redirectPath =
-//   dashboardRoute[role as keyof typeof dashboardRoute];
-
-// if (redirectPath) {
-//   router.replace(redirectPath);
-// } else {
-//   router.replace("/");
-// }
-
-//       console.log("LOGIN RESPONSE:", response);
-// console.log("LOGIN ROLE:", response?.data?.role);
-
-//       const user = response?.data;
-
-//       if (!user?.role) {
-//         throw new Error("User role information not found.");
-//       }
-
-//       // const dashboardRoute: Record<string, string> = {
-//       //   SUPER_ADMIN: "/admin",
-//       //   ADMIN: "/admin",
-//       //   PROVIDER: "/provider",
-//       //   CUSTOMER: "/customer",
-//       // };
-
-//       // const roleBasedRoute = dashboardRoute[user.role];
-
-//       // if (!roleBasedRoute) {
-//       //   throw new Error("Invalid user role.");
-//       // }
-
-//       // Update React Query cache with the authenticated user
-//       queryClient.setQueryData(["user"], response);
-
-//       // Read redirect query parameter from login URL
-//       const requestedRedirect = new URLSearchParams(
-//         window.location.search
-//       ).get("redirect");
-
-//       // Only allow the dashboard route assigned to this user's role
-//       // const redirectPath =
-//       //   requestedRedirect === roleBasedRoute
-//       //     ? requestedRedirect
-//       //     : roleBasedRoute;
-
-//       toast.add({
-//         title: "Login Success",
-//         description: "Welcome back",
-//         type: "success",
-//       });
-
-//       router.replace(redirectPath);
-//       router.refresh();
-//     } catch (err) {
-//       toast.add({
-//         title: "Login Successful",
-//         description:
-//           "Could not load your account information. Please try again.",
-//         type: "error",
-//       });
-
-//       console.error("Login user information error:", err);
-//     }
-//   },
-
-//   onError: (err) => {
-//     toast.add({
-//       title: "Authorization failure",
-//       description:
-//         err.message || "Something went wrong. Please try again",
-//       type: "error",
-//     });
-
-//     console.error(err);
-//   },
-// });
-
-
     },
   });
   return (
@@ -263,6 +159,7 @@ export default function LoginForm() {
                     name={field.name}
                     onChange={(e) => field.handleChange(e.target.value)}
                     autoComplete="off"
+                    placeholder="Enter Your Email"
                     aria-invalid={isInvalid}
                     value={field.state.value}
                     onBlur={field.handleBlur}
@@ -289,6 +186,7 @@ export default function LoginForm() {
                       name={field.name}
                       type={showPassword ? "text" : "password"}
                       // type="password"
+                      placeholder="Enter Your Password"
                       onChange={(e) => field.handleChange(e.target.value)}
                       onBlur={field.handleBlur}
                       value={field.state.value}
@@ -344,7 +242,7 @@ export default function LoginForm() {
         Don&apos;t have an account?{" "}
         <Link
           href="/registration"
-          className="font-medium underline underline-offset-4 hover:text-primary"
+          className="font-medium underline underline-offset-4 text-primary hover:text-black"
         >
           Register
         </Link>

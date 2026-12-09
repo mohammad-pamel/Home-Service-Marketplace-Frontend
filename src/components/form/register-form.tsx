@@ -118,7 +118,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type="text"
-                      placeholder="John Doe"
+                      placeholder="Enter Your Name"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -144,7 +144,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type="email"
-                      placeholder="m@example.com"
+                      placeholder="Enter Your Email"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -170,7 +170,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type="tel"
-                      placeholder="+880 1712 345678"
+                      placeholder="Enter Your Phone Number"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -196,7 +196,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type="text"
-                      placeholder="CUSTOMER"
+                      placeholder="Enter Your Role"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -223,7 +223,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type={showPassword ? "text" : "password"}
-                      placeholder="*********"
+                      placeholder="Enter Your Pasword"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -264,7 +264,7 @@ export function RegisterForm() {
                       id={field.name}
                       name={field.name}
                       type={showConfirmPassword ? "text" : "password"}
-                      placeholder="*********"
+                      placeholder="Enter Your Password"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
