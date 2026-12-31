@@ -1,8 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   getPublicCategories,
   getPublicServices,
   getPublicServiceDetails,
+  sendChatMessage,
 } from "@/api/public.api";
 
 export function usePublicCategories() {
@@ -31,6 +32,13 @@ export function usePublicServiceDetails(serviceId: string) {
     queryKey: ["public-service-details", serviceId],
     queryFn: () => getPublicServiceDetails(serviceId),
     enabled: !!serviceId,
+    retry: false,
+  });
+}
+
+export function useSendChatMessage() {
+  return useMutation({
+    mutationFn: sendChatMessage,
     retry: false,
   });
 }
