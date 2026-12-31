@@ -51,7 +51,7 @@ export default function LoginForm() {
                   type: "success",
               });
                 router.push('/');
-                // console.log(res);
+
             },
             onError: (err) => {
                  toast.add({
@@ -67,16 +67,14 @@ export default function LoginForm() {
       login(loginData, {
         onSuccess: async () => {
           try {
-            // Fetch logged-in user information
+
             const response = await queryClient.fetchQuery({
               queryKey: ["user"],
               queryFn: getMe,
             });
 
-            // Get user role
             const role = response?.data?.role;
 
-            // Role-based dashboard routes
             const dashboardRoute: Record<string, string> = {
               SUPER_ADMIN: "/admin",
               ADMIN: "/admin",
@@ -185,7 +183,7 @@ export default function LoginForm() {
                       id={field.name}
                       name={field.name}
                       type={showPassword ? "text" : "password"}
-                      // type="password"
+
                       placeholder="Enter Your Password"
                       onChange={(e) => field.handleChange(e.target.value)}
                       onBlur={field.handleBlur}

@@ -16,7 +16,6 @@ import type { CreateWorkLogPayload, WorkLog } from "@/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import WorkLogCardSkeleton from "@/components/shared/work-log-card-skeleton";
 
-
 const initialForm = {
   bookingId: "",
   title: "",
@@ -214,12 +213,6 @@ const {
     });
   };
 
-  //   const availableBookings = bookings.filter(
-  //     (booking) =>
-  //       booking.status === "CONFIRMED" ||
-  //       booking.status === "IN_PROGRESS"
-  //   );
-
   const existingActiveBookingIds = new Set(
     workLogs.filter((log) => !log.completedAt).map((log) => log.bookingId),
   );
@@ -230,17 +223,15 @@ const {
       !existingActiveBookingIds.has(booking.id),
   );
 
-  
 if (isLoading || isBookingsLoading) {
   return (
     <main className="space-y-6 p-4 sm:p-6">
-      {/* Page Header */}
+
       <div className="space-y-2">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-4 w-72 max-w-full" />
       </div>
 
-      {/* Create Work Log Form Skeleton */}
       <div className="space-y-5 rounded-xl border bg-card p-5">
         <Skeleton className="h-6 w-48" />
 
@@ -267,7 +258,6 @@ if (isLoading || isBookingsLoading) {
         <Skeleton className="h-10 w-36 rounded-md" />
       </div>
 
-      {/* Work Log History Skeleton */}
       <div className="space-y-4">
         <Skeleton className="h-6 w-52" />
 
@@ -281,7 +271,6 @@ if (isLoading || isBookingsLoading) {
     </main>
   );
 }
-
 
   if (isError) {
     return (
@@ -300,7 +289,6 @@ if (isLoading || isBookingsLoading) {
         </p>
       </div>
 
-      {/* Create / Update Form */}
       <div className="rounded-xl border p-5">
         <h2 className="mb-4 text-lg font-semibold">
           {editingId ? "Update Work Log" : "Create Work Log"}
@@ -402,7 +390,6 @@ if (isLoading || isBookingsLoading) {
         </form>
       </div>
 
-      {/* Work Log List */}
       <div className="space-y-4">
         <h2 className="text-lg font-semibold">
           Work Log History ({workLogs.length})

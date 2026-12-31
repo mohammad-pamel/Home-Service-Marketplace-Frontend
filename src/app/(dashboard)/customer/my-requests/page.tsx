@@ -62,7 +62,6 @@ export default function MyRequestsPage() {
   const cancelMutation = useCancelMyServiceRequest();
   const [actionError, setActionError] = useState("");
 
-  // Backend returns { success, data, ... }.
   const response = data as { data?: ServiceRequest[] } | undefined;
   const requests = response?.data ?? [];
 
@@ -140,18 +139,18 @@ export default function MyRequestsPage() {
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border bg-card p-4">
           <p className="text-sm text-muted-foreground">Total Requests</p>
-          {/* <p className="mt-2 text-2xl font-bold"> */}
+
             {isLoading ? (
               <Skeleton className="mt-2 h-8 w-16" />
             ) : (
               <p className="mt-2 text-2xl font-bold">{requests.length}</p>
             )}
-          {/* </p> */}
+
         </div>
 
         <div className="rounded-xl border bg-card p-4">
           <p className="text-sm text-muted-foreground">Active Requests</p>
-          {/* <p className="mt-2 text-2xl font-bold"> */}
+
             {isLoading ? (
               <Skeleton className="mt-2 h-8 w-16" />
             ) : (
@@ -165,12 +164,12 @@ export default function MyRequestsPage() {
                 }
               </p>
             )}
-          {/* </p> */}
+
         </div>
 
         <div className="rounded-xl border bg-card p-4">
           <p className="text-sm text-muted-foreground">Completed</p>
-          {/* <p className="mt-2 text-2xl font-bold"> */}
+
             {isLoading ? (
               <Skeleton className="mt-2 h-8 w-16" />
             ) : (
@@ -181,7 +180,7 @@ export default function MyRequestsPage() {
                 }
               </p>
             )}
-          {/* </p> */}
+
         </div>
       </section>
 
@@ -306,7 +305,6 @@ export default function MyRequestsPage() {
                   </div>
                 )}
 
-                {/* Create Booking */}
                 {request.status === "ACCEPTED" && !request.booking && (
                   <div className="mt-4 rounded-lg border border-primary/30 p-4">
                     <h3 className="font-semibold">

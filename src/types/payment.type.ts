@@ -47,15 +47,12 @@ export type Payment = {
   };
 };
 
-
-// Create Payment Payload
 export type CreatePaymentPayload = {
   bookingId: string;
   provider: "BKASH";
   method: "MOBILE_BANKING";
 };
 
-// Create Payment Response
 export type CreatePaymentResponse = {
   paymentId: string;
   bookingId: string;

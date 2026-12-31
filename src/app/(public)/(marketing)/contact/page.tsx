@@ -9,7 +9,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-// Replace these with your actual contact information
 const CONTACT_EMAIL = "your-email@example.com";
 const CONTACT_PHONE = "+8801XXXXXXXXX";
 
@@ -51,7 +50,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-white text-gray-800">
-      {/* Hero */}
+
       <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center md:px-8 md:py-24">
           <span className="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
@@ -69,7 +68,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact information */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
@@ -122,7 +120,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Support card */}
           <div className="rounded-3xl bg-green-700 p-8 text-white md:p-12">
             <div className="flex size-16 items-center justify-center rounded-2xl bg-white/15">
               <MessageCircle size={32} />
@@ -172,7 +169,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="bg-gray-50 py-20">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
           <div className="text-center">
@@ -202,7 +198,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section className="px-5 py-16 text-center">
         <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
           Looking for a Home Service?

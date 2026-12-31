@@ -58,37 +58,6 @@ export interface ProviderProfile {
 };
 }
 
-// export interface Assignment {
-//   id: string;
-//   serviceRequestId: string;
-//   providerId: string;
-//   status: "PENDING" | "ACCEPTED" | "REJECTED" | "CANCELLED" | "COMPLETED";
-//   assignedAt: string;
-//   respondedAt?: string | null;
-//   provider?: {
-//     id: string;
-//     name: string;
-//     email: string;
-//     phone?: string | null;
-//   };
-// }
-
-// export interface ProviderProfile {
-//   id: string;
-//   userId: string;
-//   bio: string | null;
-//   experienceYears: number;
-//   isVerified: boolean;
-//   rating: number;
-//   totalReviews: number;
-//   totalJobs: number;
-//   serviceArea: string | null;
-//   latitude: number | null;
-//   longitude: number | null;
-//   createdAt: string;
-//   updatedAt: string;
-// }
-
 export interface ProviderProfilePayload {
   bio?: string;
   experienceYears?: number;
@@ -96,8 +65,6 @@ export interface ProviderProfilePayload {
   latitude?: number;
   longitude?: number;
 }
-
-
 
 export interface Assignment {
   id: string;
@@ -142,10 +109,6 @@ export interface Assignment {
     };
   };
 }
-
-
-
-
 
 export interface ProviderService {
   id: string;

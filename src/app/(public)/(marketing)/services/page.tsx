@@ -13,7 +13,6 @@ import {
   X,
 } from "lucide-react";
 
-// import Header from "@/components/layout/Header";
 import {
   usePublicCategories,
   usePublicServices,
@@ -68,7 +67,6 @@ export default function ServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [page, setPage] = useState(1);
 
-  // Read category from homepage link: /services?category=ID
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const categoryId = params.get("category");
@@ -120,9 +118,7 @@ export default function ServicesPage() {
 
   return (
     <main className="min-h-screen bg-white text-gray-900">
-      {/* <Header /> */}
 
-      {/* Page Heading */}
       <section className="bg-green-50 py-14">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <p className="font-semibold text-green-600">
@@ -163,11 +159,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Main Content */}
       <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
         <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
 
-          {/* Category Sidebar */}
           <aside>
             <div className="rounded-2xl border p-5">
               <div className="flex items-center gap-2">
@@ -224,7 +218,6 @@ export default function ServicesPage() {
             </div>
           </aside>
 
-          {/* Services */}
           <div>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -357,15 +350,12 @@ export default function ServicesPage() {
                           View Details
                           <ArrowRight size={16} />
                         </Link>
-                        {/* <Link href={`/services/${service.id}`}>
-  View Details
-</Link> */}
+
                       </div>
                     </article>
                   ))}
                 </div>
 
-                {/* Pagination */}
                 {selectedCategory === "all" && totalPages > 1 && (
                   <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                     <button

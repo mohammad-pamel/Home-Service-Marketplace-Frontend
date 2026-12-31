@@ -28,7 +28,6 @@ export default function UserListTable() {
   const [sortField, setSortField] = useState<SortField>("name");
   const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
 
-  // Search, filter and sorting
   const filteredUsers = useMemo(() => {
     let result = [...users];
 
@@ -120,7 +119,6 @@ export default function UserListTable() {
     }
   }
 
-  // Reusable DataTable columns
   const columns: DataTableColumn<User>[] = [
     {
       key: "name",
@@ -224,7 +222,7 @@ export default function UserListTable() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
@@ -246,7 +244,6 @@ export default function UserListTable() {
         </div>
       </div>
 
-      {/* Reusable DataTable */}
       <DataTable
         columns={columns}
         data={filteredUsers}
@@ -277,7 +274,7 @@ export default function UserListTable() {
         toolbar={
           <div className="space-y-4 rounded-xl border p-4">
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-              {/* Search */}
+
               <div className="relative lg:col-span-1">
                 <Search
                   size={18}
@@ -293,7 +290,6 @@ export default function UserListTable() {
                 />
               </div>
 
-              {/* Role Filter */}
               <select
                 value={roleFilter}
                 onChange={(event) => setRoleFilter(event.target.value)}
@@ -306,7 +302,6 @@ export default function UserListTable() {
                 <option value="ADMIN">Admin</option>
               </select>
 
-              {/* Status Filter */}
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
@@ -321,7 +316,6 @@ export default function UserListTable() {
               </select>
             </div>
 
-            {/* Filter Summary */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Filter size={15} />

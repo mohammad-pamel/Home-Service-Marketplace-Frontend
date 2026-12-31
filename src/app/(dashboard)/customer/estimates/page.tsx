@@ -34,27 +34,6 @@ function formatDate(value?: string | null) {
       });
 }
 
-// function getAmount(estimate: Estimate) {
-//   const item = estimate as Estimate & {
-//     amount?: number | string;
-//     estimatedAmount?: number | string;
-//     totalAmount?: number | string;
-//   };
-
-//   const amount =
-//     item.total ?? item.amount ?? item.subtotal;
-
-//   if (amount === undefined || amount === null || amount === "") {
-//     return "Not available";
-//   }
-
-//   const parsed = Number(amount);
-
-//   return Number.isFinite(parsed)
-//     ? `৳${parsed.toLocaleString("en-BD")}`
-//     : String(amount);
-// }
-
 function getAmount(estimate: Estimate) {
   const amount = Number(estimate.total);
 
@@ -144,24 +123,6 @@ export default function CustomerEstimatesPage() {
           isLoading={isLoading}
         />
       </div>
-
-      {/* <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Estimate History</h2>
-
-        <select
-          value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
-          className="rounded-lg border bg-background px-3 py-2 text-sm"
-          aria-label="Filter estimates by status"
-        >
-          <option value="ALL">All statuses</option>
-          <option value="DRAFT">Draft</option>
-          <option value="SENT">Sent</option>
-          <option value="APPROVED">Approved</option>
-          <option value="REJECTED">Rejected</option>
-          <option value="EXPIRED">Expired</option>
-        </select>
-      </div> */}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
   {isLoading ? (

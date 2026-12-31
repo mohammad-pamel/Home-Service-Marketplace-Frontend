@@ -67,7 +67,6 @@ export default function ProviderMyBookingsPage() {
     useState<(typeof statusOptions)[number]>("ALL");
   const [sortBy, setSortBy] = useState<SortOption>("NEWEST");
 
-  // Search, Filter and Sorting
   const filteredBookings = useMemo(() => {
     let result = bookings.filter((booking) => {
       const searchText = [
@@ -101,7 +100,7 @@ export default function ProviderMyBookingsPage() {
   if (isLoading) {
     return (
       <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
-        {/* Header Skeleton */}
+
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-3">
             <Skeleton className="h-8 w-52" />
@@ -113,7 +112,6 @@ export default function ProviderMyBookingsPage() {
           </div>
         </div>
 
-        {/* Summary Skeleton */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -125,7 +123,6 @@ export default function ProviderMyBookingsPage() {
           ))}
         </div>
 
-        {/* Search and Filter Skeleton */}
         <div className="space-y-4 rounded-xl border bg-card p-4">
           <div className="flex flex-col gap-3 lg:flex-row">
             <Skeleton className="h-11 flex-1" />
@@ -137,7 +134,6 @@ export default function ProviderMyBookingsPage() {
           </div>
         </div>
 
-        {/* Booking List Skeleton */}
         <div className="space-y-4">
           <div className="space-y-2">
             <Skeleton className="h-6 w-32" />
@@ -169,7 +165,7 @@ export default function ProviderMyBookingsPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
-      {/* Header */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -191,7 +187,6 @@ export default function ProviderMyBookingsPage() {
         </div>
       </div>
 
-      {/* Booking Summary */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <SummaryCard
           title="Total Bookings"
@@ -230,10 +225,9 @@ export default function ProviderMyBookingsPage() {
         />
       </div>
 
-      {/* Search and Filters */}
       <section className="space-y-4 rounded-xl border bg-card p-4">
         <div className="flex flex-col gap-3 lg:flex-row">
-          {/* Search */}
+
           <div className="relative min-w-0 flex-1">
             <Search
               size={18}
@@ -249,7 +243,6 @@ export default function ProviderMyBookingsPage() {
             />
           </div>
 
-          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(event) =>
@@ -269,7 +262,6 @@ export default function ProviderMyBookingsPage() {
             ))}
           </select>
 
-          {/* Date Sorting */}
           <select
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value as SortOption)}
@@ -300,7 +292,6 @@ export default function ProviderMyBookingsPage() {
         </div>
       </section>
 
-      {/* Booking List */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">Booking List</h2>
@@ -334,7 +325,7 @@ export default function ProviderMyBookingsPage() {
                 key={booking.id}
                 className="overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md"
               >
-                {/* Card Header */}
+
                 <div className="flex flex-col gap-3 border-b bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                   <div className="min-w-0">
                     <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -361,7 +352,6 @@ export default function ProviderMyBookingsPage() {
                   </span>
                 </div>
 
-                {/* Booking Information */}
                 <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
                   <InfoItem
                     icon={<User size={17} />}
@@ -396,34 +386,6 @@ export default function ProviderMyBookingsPage() {
   );
 }
 
-// Summary Card
-// function SummaryCard({
-//   title,
-//   value,
-//   icon,
-// }: {
-//   title: string;
-//   value: number;
-//   icon: React.ReactNode;
-// }) {
-//   return (
-//     <div className="rounded-xl border bg-card p-4">
-//       <div className="flex items-center justify-between gap-2">
-//         <p className="text-xs text-muted-foreground sm:text-sm">
-//           {title}
-//         </p>
-
-//         <div className="rounded-lg bg-primary/10 p-2 text-primary">
-//           {icon}
-//         </div>
-//       </div>
-
-//       <p className="mt-3 text-2xl font-bold">{value}</p>
-//     </div>
-//   );
-// }
-
-// Booking Information Item
 function InfoItem({
   icon,
   label,

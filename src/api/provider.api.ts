@@ -17,7 +17,6 @@ interface ApiResponse<T> {
   data: T;
 }
 
-// Get provider profile
 export const getMyProviderProfile = async (): Promise<ProviderProfile> => {
   const response = await apiClient<ApiResponse<ProviderProfile>>(
     "/providers/profile",
@@ -29,7 +28,6 @@ export const getMyProviderProfile = async (): Promise<ProviderProfile> => {
   return response.data;
 };
 
-// Create provider profile
 export const createProviderProfile = async (
   payload: ProviderProfilePayload,
 ): Promise<ProviderProfile> => {
@@ -44,7 +42,6 @@ export const createProviderProfile = async (
   return response.data;
 };
 
-// Update provider profile
 export const updateProviderProfile = async (
   payload: ProviderProfilePayload,
 ): Promise<ProviderProfile> => {
@@ -59,16 +56,12 @@ export const updateProviderProfile = async (
   return response.data;
 };
 
-
-
-// Get logged-in provider's assignments
 export function getMyAssignments() {
   return apiClient<ApiResponse<Assignment[]>>(
     "/assignments/my-assignments",
   );
 }
 
-// Accept or reject an assignment
 export function updateMyAssignmentStatus(
   assignmentId: string,
   status: "ACCEPTED" | "REJECTED",
@@ -82,19 +75,12 @@ export function updateMyAssignmentStatus(
   );
 }
 
-
-
-
-// Provider My Services
-
-// Get logged-in provider's services
 export function getMyProviderServices() {
   return apiClient<ApiResponse<ProviderService[]>>(
     "/provider-services/my-services",
   );
 }
 
-// Add a service to provider profile
 export function addProviderService(
   payload: CreateProviderServicePayload,
 ) {
@@ -107,7 +93,6 @@ export function addProviderService(
   );
 }
 
-// Update provider service price
 export function updateProviderService(
   serviceId: string,
   payload: UpdateProviderServicePayload,
@@ -121,7 +106,6 @@ export function updateProviderService(
   );
 }
 
-// Remove a service from provider profile
 export function removeProviderService(serviceId: string) {
   return apiClient<ApiResponse<null>>(
     `/provider-services/${serviceId}`,
@@ -131,18 +115,12 @@ export function removeProviderService(serviceId: string) {
   );
 }
 
-
-
-// Get available services from the service catalog
 export function getAvailableServices() {
   return apiClient<ApiResponse<PaginatedResponse<Service>>>(
     "/services?status=active&limit=100",
   );
 }
 
-
-
-// Get logged-in provider's availability
 export function getMyAvailability() {
   return apiClient<ApiResponse<Availability[]>>(
     "/availability/my-availability",
@@ -152,7 +130,6 @@ export function getMyAvailability() {
   );
 }
 
-// Create availability
 export function createMyAvailability(
   payload: CreateAvailabilityPayload,
 ) {
@@ -162,7 +139,6 @@ export function createMyAvailability(
   });
 }
 
-// Update availability
 export function updateMyAvailability(
   id: string,
   payload: UpdateAvailabilityPayload,
@@ -173,17 +149,12 @@ export function updateMyAvailability(
   });
 }
 
-// Delete availability
 export function deleteMyAvailability(id: string) {
   return apiClient<ApiResponse<null>>(`/availability/${id}`, {
     method: "DELETE",
   });
 }
 
-
-
-
-// Get provider's bookings
 export function getMyBookings() {
   return apiClient<ApiResponse<Booking[]>>(
     "/bookings/my-bookings",
@@ -193,30 +164,24 @@ export function getMyBookings() {
   );
 }
 
-// Get booking details
 export function getBookingDetails(id: string) {
   return apiClient<ApiResponse<Booking>>(`/bookings/${id}`, {
     method: "GET",
   });
 }
 
-
-
-// Get provider's estimates
 export function getMyEstimates() {
   return apiClient<ApiResponse<Estimate[]>>("/estimates/provider", {
     method: "GET",
   });
 }
 
-// Get estimate details
 export function getEstimateDetails(id: string) {
   return apiClient<ApiResponse<Estimate>>(`/estimates/${id}`, {
     method: "GET",
   });
 }
 
-// Create estimate
 export function createEstimate(payload: CreateEstimatePayload) {
   return apiClient<ApiResponse<Estimate>>("/estimates", {
     method: "POST",
@@ -224,7 +189,6 @@ export function createEstimate(payload: CreateEstimatePayload) {
   });
 }
 
-// Update estimate
 export function updateEstimate(
   id: string,
   payload: UpdateEstimatePayload,
@@ -235,9 +199,6 @@ export function updateEstimate(
   });
 }
 
-
-
-// Get My Work Logs
 export function getMyWorkLogs() {
   return apiClient<ApiResponse<WorkLog[]>>(
     "/work-logs/my-logs",
@@ -247,7 +208,6 @@ export function getMyWorkLogs() {
   );
 }
 
-// Get Work Logs By Booking
 export function getWorkLogsByBooking(bookingId: string) {
   return apiClient<ApiResponse<WorkLog[]>>(
     `/work-logs/booking/${bookingId}`,
@@ -257,7 +217,6 @@ export function getWorkLogsByBooking(bookingId: string) {
   );
 }
 
-// Create Work Log
 export function createWorkLog(payload: CreateWorkLogPayload) {
   return apiClient<ApiResponse<WorkLog>>(
     "/work-logs",
@@ -268,7 +227,6 @@ export function createWorkLog(payload: CreateWorkLogPayload) {
   );
 }
 
-// Update Work Log
 export function updateWorkLog(
   id: string,
   payload: UpdateWorkLogPayload
@@ -282,7 +240,6 @@ export function updateWorkLog(
   );
 }
 
-// Delete Work Log
 export function deleteWorkLog(id: string) {
   return apiClient<ApiResponse<null>>(
     `/work-logs/${id}`,
@@ -292,7 +249,6 @@ export function deleteWorkLog(id: string) {
   );
 }
 
-// Complete Work Log
 export function completeWorkLog(id: string) {
   return apiClient<ApiResponse<WorkLog>>(
     `/work-logs/${id}/complete`,
@@ -302,8 +258,6 @@ export function completeWorkLog(id: string) {
   );
 }
 
-
-// Get Provider Reviews
 export function getProviderReviews(providerId: string) {
   return apiClient<ApiResponse<Review[]>>(
     `/reviews/provider/${providerId}`,
@@ -313,9 +267,6 @@ export function getProviderReviews(providerId: string) {
   );
 }
 
-
-
-// Get My Provider Payments
 export function getMyProviderPayments() {
   return apiClient<ApiResponse<Payment[]>>(
     "/payments/provider/my-payments",

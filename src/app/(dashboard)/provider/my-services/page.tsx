@@ -56,7 +56,6 @@ export default function ProviderMyServicesPage() {
     myServices.map((item) => item.serviceId),
   );
 
-  // Unique categories
   const categories = Array.from(
     new Set(
       myServices
@@ -65,7 +64,6 @@ export default function ProviderMyServicesPage() {
     ),
   );
 
-  // Search, Filter and Sort
   const filteredServices = useMemo(() => {
     let result = myServices.filter((item) => {
       const searchText = [
@@ -236,7 +234,7 @@ export default function ProviderMyServicesPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-7 p-4 sm:p-6">
-      {/* Header */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -254,8 +252,6 @@ export default function ProviderMyServicesPage() {
         </div>
       </div>
 
-      {/* Summary Cards */}
-      
 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
   <SummaryCard
     title="Total Services"
@@ -288,7 +284,6 @@ export default function ProviderMyServicesPage() {
   </div>
 </div>
 
-      {/* Add New Service */}
       <section className="overflow-hidden rounded-xl border bg-card">
         <div className="flex items-center gap-3 border-b bg-muted/30 p-4 sm:p-5">
           <div className="rounded-lg bg-primary/10 p-2 text-primary">
@@ -374,7 +369,6 @@ export default function ProviderMyServicesPage() {
         </form>
       </section>
 
-      {/* My Services */}
       <section className="space-y-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -394,10 +388,9 @@ export default function ProviderMyServicesPage() {
           </div>
         </div>
 
-        {/* Search and Filters */}
         <div className="space-y-4 rounded-xl border bg-card p-4">
           <div className="flex flex-col gap-3 lg:flex-row">
-            {/* Search */}
+
             <div className="relative min-w-0 flex-1">
               <Search
                 size={18}
@@ -413,7 +406,6 @@ export default function ProviderMyServicesPage() {
               />
             </div>
 
-            {/* Category Filter */}
             <select
               value={categoryFilter}
               onChange={(event) => setCategoryFilter(event.target.value)}
@@ -429,7 +421,6 @@ export default function ProviderMyServicesPage() {
               ))}
             </select>
 
-            {/* Sort */}
             <select
               value={sortBy}
               onChange={(event) =>
@@ -444,7 +435,6 @@ export default function ProviderMyServicesPage() {
               <option value="NAME">Name: A to Z</option>
             </select>
 
-            {/* Reset */}
             <button
               type="button"
               onClick={resetFilters}
@@ -474,8 +464,6 @@ export default function ProviderMyServicesPage() {
           </div>
         </div>
 
-        {/* Service List */}
-
         {isPageLoading ? (
   <div className="grid gap-4 md:grid-cols-2">
     {Array.from({ length: 4 }).map((_, index) => (
@@ -484,7 +472,7 @@ export default function ProviderMyServicesPage() {
     ))}
   </div>
 ) :
-        
+
         filteredServices.length === 0 ? (
           <div className="rounded-xl border bg-card px-4 py-12 text-center">
             <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
@@ -528,7 +516,7 @@ export default function ProviderMyServicesPage() {
                   key={item.id}
                   className="flex min-w-0 flex-col justify-between gap-5 rounded-xl border bg-card p-4 transition-shadow hover:shadow-md sm:p-5"
                 >
-                  {/* Service Information */}
+
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
@@ -556,7 +544,6 @@ export default function ProviderMyServicesPage() {
                     </p>
                   </div>
 
-                  {/* Edit Price */}
                   {editingId === item.id ? (
                     <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
                       <label
@@ -660,31 +647,3 @@ export default function ProviderMyServicesPage() {
     </main>
   );
 }
-
-// Reusable Summary Card
-// biome-ignore lint/suspicious/noRedeclare: <explanation>
-// function SummaryCard({
-//   title,
-//   value,
-//   icon,
-// }: {
-//   title: string;
-//   value: number;
-//   icon: React.ReactNode;
-// }) {
-//   return (
-//     <div className="rounded-xl border bg-card p-4">
-//       <div className="flex items-center justify-between gap-2">
-//         <p className="text-xs text-muted-foreground sm:text-sm">
-//           {title}
-//         </p>
-
-//         <div className="rounded-lg bg-primary/10 p-2 text-primary">
-//           {icon}
-//         </div>
-//       </div>
-
-//       <p className="mt-3 text-2xl font-bold">{value}</p>
-//     </div>
-//   );
-// }

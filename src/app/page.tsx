@@ -12,7 +12,6 @@ import {
   Star,
 } from "lucide-react";
 
-// import Header from "@/components/layout/Header";
 import {
   usePublicCategories,
   usePublicServices,
@@ -92,7 +91,6 @@ export default function HomePage() {
     <main className="min-h-screen bg-white text-gray-900">
       <Header />
 
-      {/* Hero */}
       <section className="bg-green-50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
           <div>
@@ -169,7 +167,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dynamic Categories */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="text-center">
           <p className="font-semibold text-green-600">OUR CATEGORIES</p>
@@ -240,7 +237,6 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Dynamic Services */}
       <section className="bg-gray-50 py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -330,7 +326,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
@@ -369,7 +364,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How it works */}
       <section className="bg-green-50 py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center">
@@ -416,7 +410,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-5 py-20 md:px-8">
         <div className="mx-auto max-w-7xl rounded-3xl bg-green-600 px-6 py-14 text-center text-white md:px-16">
           <h2 className="text-3xl font-bold md:text-4xl">
@@ -436,7 +429,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
       <Footer></Footer>
     </main>
   );

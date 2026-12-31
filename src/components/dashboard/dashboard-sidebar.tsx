@@ -14,9 +14,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { adminRoutes, customerRoutes, providerRoutes } from "@/routes";
-// import Logo from "@/assets/svg/Logo";
 import { SidebarItems, UserRole } from "@/types";
-// import { SidebarItems } from "@/types/sidebar.type";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 

@@ -187,7 +187,7 @@ export default function ProviderAvailabilityPage() {
 
   return (
     <div className="space-y-6 p-6">
-      {/* Header */}
+
       <div>
         <h1 className="text-2xl font-bold">My Availability</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -195,7 +195,6 @@ export default function ProviderAvailabilityPage() {
         </p>
       </div>
 
-      {/* Create / Update Form */}
       {availabilityQuery.isLoading ? (
         <div className="space-y-4 rounded-lg border p-5">
           <Skeleton className="h-6 w-40" />
@@ -306,7 +305,6 @@ export default function ProviderAvailabilityPage() {
         </form>
       )}
 
-      {/* Availability List */}
       <div className="space-y-4">
         <h2 className="text-lg font-semibold">Weekly Schedule</h2>
 

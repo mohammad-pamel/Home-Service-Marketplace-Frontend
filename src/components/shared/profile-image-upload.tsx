@@ -26,7 +26,6 @@ export default function ProfileImageUpload({
   const uploadMutation =
     userType === "provider" ? providerUpload : customerUpload;
 
-  // Create and clean up image preview URL
   useEffect(() => {
     if (!selectedFile) {
       setPreviewUrl(null);
@@ -67,7 +66,7 @@ export default function ProfileImageUpload({
 
   return (
     <div className="flex flex-col gap-4 rounded-xl border bg-muted/20 p-5 sm:flex-row sm:items-center">
-      {/* Image Preview */}
+
       <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted">
         {currentImage ? (
           <img
@@ -80,7 +79,6 @@ export default function ProfileImageUpload({
         )}
       </div>
 
-      {/* Upload Controls */}
       <div className="min-w-0 flex-1 space-y-3">
         <div>
           <h3 className="font-semibold">Profile Picture</h3>

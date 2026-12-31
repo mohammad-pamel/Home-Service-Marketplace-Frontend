@@ -2,7 +2,6 @@
 
 import { Suspense } from "react";
 
-
 export default function PaymentSuccessPage() {
   return (
     <Suspense
@@ -12,7 +11,7 @@ export default function PaymentSuccessPage() {
         </div>
       }
     >
-      {/* <PaymentSuccessContent /> */}
+
       <PaymentSuccessPage></PaymentSuccessPage>
     </Suspense>
   );

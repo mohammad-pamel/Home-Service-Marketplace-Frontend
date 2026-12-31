@@ -82,7 +82,6 @@ export default function CreateServiceRequestPage() {
     }));
   }
 
-  // Validate current step before moving forward
   function validateStep() {
     if (currentStep === 1 && !form.serviceId) {
       toast.add({
@@ -135,7 +134,6 @@ export default function CreateServiceRequestPage() {
     setCurrentStep((previous) => Math.max(previous - 1, 1));
   }
 
-  // API request happens ONLY after final confirmation
  async function handleSubmit() {
   if (currentStep !== 4 || createRequest.isPending) {
     return;
@@ -190,7 +188,7 @@ export default function CreateServiceRequestPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 md:p-8">
-      {/* Header */}
+
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
           Create Service Request
@@ -200,7 +198,6 @@ export default function CreateServiceRequestPage() {
         </p>
       </div>
 
-      {/* Step Progress */}
       <div className="rounded-xl border bg-card p-5">
         <div className="mb-4 flex items-center justify-between">
           <p className="text-sm font-semibold">
@@ -241,11 +238,10 @@ export default function CreateServiceRequestPage() {
         </div>
       </div>
 
-      {/* Form */}
       <div
   className="space-y-6 rounded-xl border bg-card p-5 md:p-7"
 >
-        {/* Step 1: Select Service */}
+
         {currentStep === 1 && (
           <div className="space-y-5">
             <div>
@@ -306,7 +302,6 @@ export default function CreateServiceRequestPage() {
           </div>
         )}
 
-        {/* Step 2: Request Details */}
         {currentStep === 2 && (
           <div className="space-y-5">
             <div>
@@ -357,7 +352,6 @@ export default function CreateServiceRequestPage() {
           </div>
         )}
 
-        {/* Step 3: Location & Schedule */}
         {currentStep === 3 && (
           <div className="space-y-5">
             <div>
@@ -457,7 +451,6 @@ export default function CreateServiceRequestPage() {
           </div>
         )}
 
-        {/* Step 4: Review & Confirm */}
         {currentStep === 4 && (
           <div className="space-y-5">
             <div className="flex items-center gap-3">
@@ -530,7 +523,6 @@ export default function CreateServiceRequestPage() {
           </div>
         )}
 
-        {/* Navigation */}
        <div className="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-between">
   <button
     type="button"

@@ -22,10 +22,7 @@ export default function VerifyAccountForm() {
       const router = useRouter();
        const [resendTimer, setResendTimer] = useState(RESEND_COOLDOWN);
 
-      
       const email = searchParams.get('email') || "";
-      
-    //   console.log(email);
 
     useEffect(() => {
         if (!email) {
@@ -44,7 +41,6 @@ export default function VerifyAccountForm() {
 
     return () => clearInterval(timer);
   }, [resendTimer]);
-     
 
       const handleOTP = () => {
         if(otp.length !== 6){
@@ -74,7 +70,7 @@ export default function VerifyAccountForm() {
             description: "Welcome to Home Service Marketplace",
             type: "success",
           });
-          
+
           router.push("/");
         },
         onError: (err) => {
@@ -88,8 +84,6 @@ export default function VerifyAccountForm() {
         },
       });
       }
-
-      
 
   return (
     <Card>
@@ -107,7 +101,7 @@ export default function VerifyAccountForm() {
             }}>
       <Field data-invalid={isInvalid}>
         <FieldLabel htmlFor='otp'>OTP</FieldLabel>
-    <InputOTP 
+    <InputOTP
     maxLength={6}
     onChange={(value) => {setOtp(value);
         if(isInvalid){

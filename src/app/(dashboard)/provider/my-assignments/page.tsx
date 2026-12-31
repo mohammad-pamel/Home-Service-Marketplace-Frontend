@@ -24,7 +24,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import AssignmentCardSkeleton from "@/components/shared/assignment-card-skeleton";
 
-
 type AssignmentStatus = "ACCEPTED" | "REJECTED";
 
 const statusOptions = [
@@ -130,7 +129,7 @@ export default function MyAssignmentsPage() {
   if (assignmentsQuery.isLoading) {
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
-      {/* Header Skeleton */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-3">
           <Skeleton className="h-8 w-52" />
@@ -142,7 +141,6 @@ export default function MyAssignmentsPage() {
         </div>
       </div>
 
-      {/* Summary Skeleton */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
@@ -159,7 +157,6 @@ export default function MyAssignmentsPage() {
         ))}
       </div>
 
-      {/* Search and Filter Skeleton */}
       <div className="space-y-4 rounded-xl border bg-card p-4">
         <div className="flex flex-col gap-3 md:flex-row">
           <Skeleton className="h-11 flex-1" />
@@ -171,7 +168,6 @@ export default function MyAssignmentsPage() {
         </div>
       </div>
 
-      {/* Assignment Card Skeletons */}
       <div className="grid gap-5">
         {Array.from({ length: 3 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -198,7 +194,7 @@ export default function MyAssignmentsPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:p-6">
-      {/* Header */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -224,7 +220,6 @@ export default function MyAssignmentsPage() {
         </div>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border bg-card p-4">
           <div className="flex items-center justify-between gap-2">
@@ -263,7 +258,6 @@ export default function MyAssignmentsPage() {
         </div>
       </div>
 
-      {/* Search and Filter */}
       <div className="space-y-4 rounded-xl border bg-card p-4">
         <div className="flex flex-col gap-3 md:flex-row">
           <div className="relative w-full flex-1">
@@ -331,7 +325,6 @@ export default function MyAssignmentsPage() {
         </div>
       </div>
 
-      {/* Assignment List */}
       {filteredAssignments.length === 0 ? (
         <div className="rounded-xl border bg-card px-4 py-12 text-center">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
@@ -363,7 +356,7 @@ export default function MyAssignmentsPage() {
                 key={assignment.id}
                 className="overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md"
               >
-                {/* Card Header */}
+
                 <div className="flex flex-col gap-3 border-b bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                   <div className="min-w-0">
                     <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -385,7 +378,7 @@ export default function MyAssignmentsPage() {
                 </div>
 
                 <div className="space-y-5 p-4 sm:p-5">
-                  {/* Information Grid */}
+
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <InfoItem
                       icon={<BriefcaseBusiness size={17} />}
@@ -430,7 +423,6 @@ export default function MyAssignmentsPage() {
                     />
                   </div>
 
-                  {/* Description */}
                   <div className="rounded-lg bg-muted/40 p-4">
                     <div className="mb-2 flex items-center gap-2">
                       <FileText
@@ -447,7 +439,6 @@ export default function MyAssignmentsPage() {
                     </p>
                   </div>
 
-                  {/* Actions */}
                   {assignment.status === "PENDING" && (
                     <div className="flex flex-col gap-3 border-t pt-4 sm:flex-row sm:justify-end">
                       <button

@@ -48,7 +48,6 @@ export function useGetMyBookings() {
   });
 }
 
-// Create Customer Booking
 export function useCreateCustomerBooking() {
   const queryClient = useQueryClient();
 
@@ -75,7 +74,6 @@ export function useGetMyEstimates() {
   });
 }
 
-// Approve Estimate
 export function useApproveCustomerEstimate() {
   const queryClient = useQueryClient();
 
@@ -94,7 +92,6 @@ export function useApproveCustomerEstimate() {
   });
 }
 
-// Reject Estimate
 export function useRejectCustomerEstimate() {
   const queryClient = useQueryClient();
 
@@ -116,7 +113,6 @@ export function useGetMyPayments() {
   });
 }
 
-// Create Customer Payment
 export function useCreateCustomerPayment() {
   return useMutation({
     mutationFn: createCustomerPayment,
@@ -131,7 +127,6 @@ export function useGetMyReviews() {
   });
 }
 
-// Create Customer Review
 export function useCreateCustomerReview() {
   const queryClient = useQueryClient();
 
@@ -171,7 +166,6 @@ export function useUpdateMyProfile() {
   });
 }
 
-// Upload Customer Profile Image
 export function useUploadMyProfileImage() {
   const queryClient = useQueryClient();
 
@@ -184,9 +178,6 @@ export function useUploadMyProfileImage() {
     },
   });
 }
-
-
-// Service Request
 
 export function useCreateServiceRequest() {
   const queryClient = useQueryClient();

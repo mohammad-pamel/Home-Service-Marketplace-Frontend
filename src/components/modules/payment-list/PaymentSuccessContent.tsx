@@ -28,7 +28,7 @@ export default function PaymentSuccessPage() {
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      // Clipboard permission may be unavailable.
+
     }
   };
 

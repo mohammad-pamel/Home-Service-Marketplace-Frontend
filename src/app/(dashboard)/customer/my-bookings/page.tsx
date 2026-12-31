@@ -84,7 +84,7 @@ export default function MyBookingsPage() {
 if (isLoading) {
   return (
     <div className="space-y-6 p-4 md:p-6">
-      {/* Header */}
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-2">
           <Skeleton className="h-7 w-40" />
@@ -94,7 +94,6 @@ if (isLoading) {
         <Skeleton className="h-10 w-28 rounded-lg" />
       </div>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -108,7 +107,6 @@ if (isLoading) {
         ))}
       </div>
 
-      {/* Status Filters */}
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: 6 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -116,7 +114,6 @@ if (isLoading) {
         ))}
       </div>
 
-      {/* Booking Cards */}
       <div className="grid gap-4">
         {Array.from({ length: 3 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -162,7 +159,6 @@ if (isLoading) {
         </button>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard
           title="Total Bookings"
@@ -186,7 +182,6 @@ if (isLoading) {
         />
       </div>
 
-      {/* Status Filter */}
       <div className="flex flex-wrap gap-2">
         {statusOptions.map((status) => (
           <button
@@ -204,7 +199,6 @@ if (isLoading) {
         ))}
       </div>
 
-      {/* Booking List */}
       {filteredBookings.length === 0 ? (
         <div className="rounded-xl border p-10 text-center">
           <CalendarDays className="mx-auto mb-3 text-muted-foreground" size={36} />
@@ -310,7 +304,6 @@ if (isLoading) {
                   </div>
                 </div>
 
-                {/* Payment Section */}
                 <div className="mt-5 border-t pt-4">
                   {canPay && (
                     <button

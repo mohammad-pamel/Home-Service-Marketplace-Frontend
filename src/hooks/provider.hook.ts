@@ -40,7 +40,6 @@ import type { CreateProviderServicePayload, ProviderProfilePayload, UpdateProvid
 import { CreateAvailabilityPayload, CreateEstimatePayload, UpdateAvailabilityPayload, UpdateEstimatePayload, UpdateWorkLogPayload } from "@/types";
 import { uploadMyProfileImage } from "@/api";
 
-
 const PROVIDER_PROFILE_KEY = ["provider-profile"];
 
 export const useMyProviderProfile = () => {
@@ -79,7 +78,6 @@ export const useUpdateProviderProfile = () => {
   });
 };
 
-// Upload Provider Profile Image
 export function useUploadProviderProfileImage() {
   const queryClient = useQueryClient();
 
@@ -97,16 +95,6 @@ export function useUploadProviderProfileImage() {
     },
   });
 }
-
-
-
-// export const useMyAssignments = () => {
-//   return useQuery({
-//     queryKey: ["provider-assignments"],
-//     queryFn: getMyAssignments,
-//     retry: false,
-//   });
-// };
 
 export const useMyAssignments = () => {
   return useQuery({
@@ -136,9 +124,6 @@ export const useUpdateMyAssignmentStatus = () => {
     },
   });
 };
-
-
-
 
 const PROVIDER_SERVICES_KEY = ["provider-services"];
 
@@ -200,8 +185,6 @@ export const useRemoveProviderService = () => {
   });
 };
 
-
-
 export const useAvailableServices = () => {
   return useQuery({
     queryKey: ["available-services"],
@@ -210,9 +193,6 @@ export const useAvailableServices = () => {
   });
 };
 
-
-
-// Get provider's availability
 export const useMyAvailability = () => {
   return useQuery({
     queryKey: ["provider-availability"],
@@ -221,7 +201,6 @@ export const useMyAvailability = () => {
   });
 };
 
-// Create availability
 export const useCreateAvailability = () => {
   const queryClient = useQueryClient();
 
@@ -237,7 +216,6 @@ export const useCreateAvailability = () => {
   });
 };
 
-// Update availability
 export const useUpdateAvailability = () => {
   const queryClient = useQueryClient();
 
@@ -258,7 +236,6 @@ export const useUpdateAvailability = () => {
   });
 };
 
-// Delete availability
 export const useDeleteAvailability = () => {
   const queryClient = useQueryClient();
 
@@ -273,11 +250,6 @@ export const useDeleteAvailability = () => {
   });
 };
 
-
-
-
-
-// Get provider's bookings
 export const useMyBookings = () => {
   return useQuery({
     queryKey: ["provider-bookings"],
@@ -286,7 +258,6 @@ export const useMyBookings = () => {
   });
 };
 
-// Get booking details
 export const useBookingDetails = (id: string) => {
   return useQuery({
     queryKey: ["provider-booking", id],
@@ -296,11 +267,6 @@ export const useBookingDetails = (id: string) => {
   });
 };
 
-
-
-
-
-// Get provider's estimates
 export const useMyEstimates = () => {
   return useQuery({
     queryKey: ["provider-estimates"],
@@ -309,7 +275,6 @@ export const useMyEstimates = () => {
   });
 };
 
-// Get estimate details
 export const useEstimateDetails = (id: string) => {
   return useQuery({
     queryKey: ["provider-estimate", id],
@@ -319,7 +284,6 @@ export const useEstimateDetails = (id: string) => {
   });
 };
 
-// Create estimate
 export const useCreateEstimate = () => {
   const queryClient = useQueryClient();
 
@@ -335,7 +299,6 @@ export const useCreateEstimate = () => {
   });
 };
 
-// Update estimate
 export const useUpdateEstimate = () => {
   const queryClient = useQueryClient();
 
@@ -360,149 +323,6 @@ export const useUpdateEstimate = () => {
   });
 };
 
-
-
-// // Get My Work Logs
-// export function useMyWorkLogs() {
-//   return useQuery({
-//     queryKey: ["provider-work-logs"],
-//     queryFn: getMyWorkLogs,
-//   });
-// }
-
-// // Get Work Logs By Booking
-// export function useWorkLogsByBooking(bookingId: string) {
-//   return useQuery({
-//     queryKey: ["provider-work-logs", bookingId],
-//     queryFn: () => getWorkLogsByBooking(bookingId),
-//     enabled: !!bookingId,
-//   });
-// }
-
-// // Create Work Log
-// export function useCreateWorkLog() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: createWorkLog,
-//     onSuccess: () => {
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-work-logs"],
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-bookings"],
-//       });
-
-//       toast.add({
-//         title: "Success",
-//         description: "Work log created successfully.",
-//         type: "success",
-//       });
-//     },
-//     onError: (error: Error) => {
-//       toast.add({
-//         title: "Error",
-//         description: error.message || "Failed to create work log.",
-//         type: "error",
-//       });
-//     },
-//   });
-// }
-
-// // Update Work Log
-// export function useUpdateWorkLog() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: ({
-//       id,
-//       payload,
-//     }: {
-//       id: string;
-//       payload: UpdateWorkLogPayload;
-//     }) => updateWorkLog(id, payload),
-//     onSuccess: () => {
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-work-logs"],
-//       });
-
-//       toast.add({
-//         title: "Success",
-//         description: "Work log updated successfully.",
-//         type: "success",
-//       });
-//     },
-//     onError: (error: Error) => {
-//       toast.add({
-//         title: "Error",
-//         description: error.message || "Failed to update work log.",
-//         type: "error",
-//       });
-//     },
-//   });
-// }
-
-// // Delete Work Log
-// export function useDeleteWorkLog() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: deleteWorkLog,
-//     onSuccess: () => {
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-work-logs"],
-//       });
-
-//       toast.add({
-//         title: "Success",
-//         description: "Work log deleted successfully.",
-//         type: "success",
-//       });
-//     },
-//     onError: (error: Error) => {
-//       toast.add({
-//         title: "Error",
-//         description: error.message || "Failed to delete work log.",
-//         type: "error",
-//       });
-//     },
-//   });
-// }
-
-// // Complete Work Log
-// export function useCompleteWorkLog() {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: completeWorkLog,
-//     onSuccess: () => {
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-work-logs"],
-//       });
-
-//       queryClient.invalidateQueries({
-//         queryKey: ["provider-bookings"],
-//       });
-
-//       toast.add({
-//         title: "Success",
-//         description: "Work log completed successfully.",
-//         type: "success",
-//       });
-//     },
-//     onError: (error: Error) => {
-//       toast.add({
-//         title: "Error",
-//         description: error.message || "Failed to complete work log.",
-//         type: "error",
-//       });
-//     },
-//   });
-// }
-
-
-// Get My Work Logs
 export function useMyWorkLogs() {
   return useQuery({
     queryKey: ["provider-work-logs"],
@@ -510,7 +330,6 @@ export function useMyWorkLogs() {
   });
 }
 
-// Get Work Logs By Booking
 export function useWorkLogsByBooking(bookingId: string) {
   return useQuery({
     queryKey: ["provider-work-logs", bookingId],
@@ -519,7 +338,6 @@ export function useWorkLogsByBooking(bookingId: string) {
   });
 }
 
-// Create Work Log
 export function useCreateWorkLog() {
   const queryClient = useQueryClient();
 
@@ -536,7 +354,6 @@ export function useCreateWorkLog() {
   });
 }
 
-// Update Work Log
 export function useUpdateWorkLog() {
   const queryClient = useQueryClient();
 
@@ -556,7 +373,6 @@ export function useUpdateWorkLog() {
   });
 }
 
-// Delete Work Log
 export function useDeleteWorkLog() {
   const queryClient = useQueryClient();
 
@@ -570,7 +386,6 @@ export function useDeleteWorkLog() {
   });
 }
 
-// Complete Work Log
 export function useCompleteWorkLog() {
   const queryClient = useQueryClient();
 
@@ -587,9 +402,6 @@ export function useCompleteWorkLog() {
   });
 }
 
-
-
-// Get Provider Reviews
 export function useProviderReviews(providerId: string) {
   return useQuery({
     queryKey: ["provider-reviews", providerId],
@@ -598,8 +410,6 @@ export function useProviderReviews(providerId: string) {
   });
 }
 
-
-// Get My Provider Payments
 export function useMyProviderPayments() {
   return useQuery({
     queryKey: ["provider-payments"],

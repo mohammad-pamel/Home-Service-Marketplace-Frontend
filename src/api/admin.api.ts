@@ -17,15 +17,9 @@ import type {
 } from "@/types";
 import { Availability } from "@/types/availability.type";
 
-
-// Users related api
-
 export function getAllUsers() {
   return apiClient("/user");
 }
-
-
-// Category related api
 
 export function getAllCategories() {
   return apiClient("/categories");
@@ -48,22 +42,11 @@ export function updateCategory({
   });
 }
 
-// export function updateCategory(payload: CreateCategoryPayload, categoryId: string) {
-//   // biome-ignore lint/suspicious/noTemplateCurlyInString: <explanation>
-//   return apiClient<ApiResponse<Category>>(`/categories/${categoryId}`, {
-//     method: "PATCH",
-//     body: payload,
-//   });
-// }
-
 export function deleteCategory(categoryId: string) {
   return apiClient<ApiResponse<Category>>(`/categories/${categoryId}`, {
     method: "DELETE",
   });
 }
-
-
-// Service related api
 
 export function getAllServices() {
   return apiClient<ApiResponse<PaginatedResponse<Service>>>("/services");
@@ -89,13 +72,9 @@ export function deleteService(serviceId: string) {
   });
 }
 
-
-// Provider related api
-
 export function getAllProviders() {
   return apiClient<ApiResponse<Provider[]>>("/providers");
 }
-
 
 export function verifyProvider(providerId: string) {
   return apiClient<ApiResponse<Provider>>(
@@ -115,28 +94,9 @@ export function unverifyProvider(providerId: string) {
   );
 }
 
-
-// Service Request related api
-
 export function getAllServiceRequests() {
   return apiClient<ApiResponse<ServiceRequest[]>>("/service-requests");
 }
-
-
-
-// export function getAllProviders() {
-//   return apiClient<ApiResponse<ProviderProfile[]>>("/providers");
-// }
-
-// export function createAssignment(payload: {
-//   serviceRequestId: string;
-//   providerId: string;
-// }) {
-//   return apiClient<ApiResponse<Assignment>>("/assignments", {
-//     method: "POST",
-//     body: JSON.stringify(payload),
-//   });
-// }
 
 export function createAssignment(payload: {
   serviceRequestId: string;
@@ -153,41 +113,21 @@ export function getAssignmentsByRequest(serviceRequestId: string) {
   );
 }
 
-
-// Bookings related api
-
 export function getAllBookings() {
   return apiClient("/bookings");
 }
-
-
-// Payments related api
-
-// export function getAllPayments() {
-//   return apiClient("/payments");
-// }
 
 export function getAllPayments() {
   return apiClient<ApiResponse<Payment[]>>("/payments");
 }
 
-
-// Availability related api
-
-
 export function getAllAvailability() {
   return apiClient<ApiResponse<Availability[]>>("/availability");
 }
 
-
-// Estimates related api
-
 export function getAllEstimates() {
   return apiClient<ApiResponse<Estimate[]>>("/estimates");
 }
-
-
-// Work Logs related api
 
 export function getAllWorkLogs() {
   return apiClient<ApiResponse<WorkLog[]>>("/work-logs");

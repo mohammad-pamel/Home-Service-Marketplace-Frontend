@@ -70,11 +70,6 @@ export default function CustomerPaymentsPage() {
     (payment) => payment.status === "PENDING",
   ).length;
 
-  //   const totalPaid = payments.reduce((sum, payment) => {
-  //     if (!paidStatuses.includes(payment.status)) return sum;
-  //     return sum + Number(payment.amount || 0);
-  //   }, 0);
-
   const totalPaid = payments.reduce((sum, payment) => {
     if (payment.status !== "SUCCESS") return sum;
 

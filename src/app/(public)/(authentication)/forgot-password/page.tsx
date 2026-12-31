@@ -24,7 +24,7 @@ const ForgotPasswordSchema = z.object({
 export default function ForgotPasswordPage() {
   const { mutate: forgotPassword, isPending } = useForgotPassword();
 
-  const router = useRouter(); 
+  const router = useRouter();
 
   const form = useForm({
     defaultValues: {
@@ -47,7 +47,6 @@ export default function ForgotPasswordPage() {
 
             router.push(`/reset-password?email=${encodeURIComponent(value.email.trim())}`);
 
-            // Reset page will be implemented next.
           },
           onError: (err) => {
             toast.add({

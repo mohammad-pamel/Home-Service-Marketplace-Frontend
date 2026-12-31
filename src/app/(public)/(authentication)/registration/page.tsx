@@ -1,4 +1,4 @@
-// import Logo from "@/assets/svg/Logo";
+
 import Logo from "@/assests/svg/logo";
 import { RegisterForm } from "@/components/form/register-form";
 

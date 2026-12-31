@@ -29,7 +29,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import SummaryCard from "@/components/shared/summary-card";
 import ChartSkeleton from "@/components/shared/chart-skeleton";
 
-
 const CHART_COLORS = [
   "#3B82F6",
   "#10B981",
@@ -142,17 +141,15 @@ function StatusPieChart({
   );
 }
 
-
 function ProviderDashboardSkeleton() {
   return (
     <main className="space-y-6 p-4 sm:p-6">
-      {/* Welcome Header */}
+
       <div className="space-y-3">
         <Skeleton className="h-8 w-64 max-w-full" />
         <Skeleton className="h-4 w-80 max-w-full" />
       </div>
 
-      {/* Provider Profile */}
       <div className="space-y-4 rounded-xl border bg-card p-5">
         <Skeleton className="h-5 w-40" />
 
@@ -163,7 +160,6 @@ function ProviderDashboardSkeleton() {
         </div>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard
           title="Total Bookings"
@@ -198,7 +194,6 @@ function ProviderDashboardSkeleton() {
         />
       </div>
 
-      {/* Analytics */}
       <section className="space-y-4">
         <div className="space-y-2">
           <Skeleton className="h-6 w-44" />
@@ -213,7 +208,6 @@ function ProviderDashboardSkeleton() {
         </div>
       </section>
 
-      {/* Recent Bookings */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <Skeleton className="h-6 w-40" />
@@ -248,7 +242,6 @@ function ProviderDashboardSkeleton() {
     </main>
   );
 }
-
 
 export default function ProviderDashboardPage() {
   const { data: profileResponse, isLoading: profileLoading } =
@@ -344,7 +337,7 @@ export default function ProviderDashboardPage() {
 
   return (
     <div className="space-y-6 p-6">
-      {/* Welcome */}
+
       <div>
         <h1 className="text-2xl font-bold">
           Welcome, {profile?.user?.name ?? "Provider"}!
@@ -354,7 +347,6 @@ export default function ProviderDashboardPage() {
         </p>
       </div>
 
-      {/* Profile Status */}
       <div className="rounded-lg border p-5">
         <h2 className="font-semibold">Provider Profile</h2>
         <div className="mt-2 flex flex-wrap gap-3 text-sm">
@@ -366,7 +358,6 @@ export default function ProviderDashboardPage() {
         </div>
       </div>
 
-      {/* Statistics */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <Link
@@ -380,7 +371,6 @@ export default function ProviderDashboardPage() {
         ))}
       </div>
 
-      {/* Analytics */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">
@@ -418,7 +408,6 @@ export default function ProviderDashboardPage() {
         </div>
       </section>
 
-      {/* Recent Bookings */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">Recent Bookings</h2>

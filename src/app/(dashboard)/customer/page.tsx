@@ -203,11 +203,10 @@ function StatusPieChart({
   );
 }
 
-
 function CustomerDashboardSkeleton() {
   return (
     <main className="space-y-8 p-4 md:p-6">
-      {/* Dashboard Header */}
+
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-3">
           <Skeleton className="h-8 w-64 max-w-full" />
@@ -216,7 +215,6 @@ function CustomerDashboardSkeleton() {
         <Skeleton className="h-10 w-28 rounded-lg" />
       </section>
 
-      {/* Summary Cards */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -237,14 +235,12 @@ function CustomerDashboardSkeleton() {
         ))}
       </section>
 
-      {/* Analytics Heading */}
       <section className="space-y-4">
         <div className="space-y-2">
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-80 max-w-full" />
         </div>
 
-        {/* Analytics Charts */}
         <div className="grid gap-5 md:grid-cols-2">
           {Array.from({ length: 4 }).map((_, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -272,7 +268,6 @@ function CustomerDashboardSkeleton() {
         </div>
       </section>
 
-      {/* Quick Actions */}
       <section className="space-y-4">
         <Skeleton className="h-6 w-32" />
 
@@ -295,7 +290,6 @@ function CustomerDashboardSkeleton() {
     </main>
   );
 }
-
 
 export default function CustomerDashboardPage() {
   const requestsQuery = useGetMyServiceRequests();
@@ -349,7 +343,7 @@ export default function CustomerDashboardPage() {
 
   return (
     <div className="space-y-8 p-4 md:p-6">
-      {/* Dashboard Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
@@ -374,15 +368,6 @@ export default function CustomerDashboardPage() {
         </button>
       </div>
 
-      {/* Error Message */}
-      {/* {hasError && (
-        <div className="rounded-lg border border-red-200 p-4 text-sm text-red-600">
-          Some dashboard information could not be loaded. Check the relevant
-          page or refresh the dashboard.
-        </div>
-      )} */}
-
-      {/* Summary Cards */}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
           title="My Requests"
@@ -421,7 +406,6 @@ export default function CustomerDashboardPage() {
         />
       </section>
 
-      {/* Analytics Charts */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">
@@ -463,7 +447,6 @@ export default function CustomerDashboardPage() {
         </div>
       </section>
 
-      {/* Quick Actions */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Quick Actions</h2>
 

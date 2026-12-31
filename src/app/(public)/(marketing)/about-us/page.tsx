@@ -40,7 +40,7 @@ const benefits = [
 export default function AboutUsPage() {
   return (
     <main className="min-h-screen bg-white text-gray-800">
-      {/* Hero */}
+
       <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:px-8 lg:py-28">
           <div>
@@ -89,7 +89,6 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Introduction */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-semibold uppercase tracking-wider text-green-600">
@@ -107,7 +106,6 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Mission and Vision */}
       <section className="bg-gray-50 py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-2 md:px-8">
           <div className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm">
@@ -140,7 +138,6 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Benefits */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="text-center">
           <p className="font-semibold uppercase tracking-wider text-green-600">
@@ -175,7 +172,6 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-5 pb-20 md:px-8">
         <div className="mx-auto max-w-7xl rounded-3xl bg-green-700 px-6 py-14 text-center text-white md:px-12">
           <h2 className="text-3xl font-bold md:text-4xl">

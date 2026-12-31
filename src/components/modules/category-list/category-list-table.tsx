@@ -42,7 +42,6 @@ export default function CategoryListTable() {
 
   const categories: Category[] = data?.data || [];
 
-  // Search, Filter and Sorting
   const filteredCategories = useMemo(() => {
     let result = [...categories];
 
@@ -74,7 +73,6 @@ export default function CategoryListTable() {
     return result;
   }, [categories, searchTerm, statusFilter, sortField, sortOrder]);
 
-  // Sorting Handler
   const handleSort = (field: SortField) => {
     if (sortField === field) {
       setSortOrder((previous) =>
@@ -86,7 +84,6 @@ export default function CategoryListTable() {
     }
   };
 
-  // Delete Handler
   const handleDelete = (id: string) => {
     remove(id, {
       onSuccess: (res) => {
@@ -119,7 +116,6 @@ export default function CategoryListTable() {
     });
   };
 
-  // Table Columns
   const columns: DataTableColumn<Category>[] = [
     {
       key: "name",
@@ -229,7 +225,7 @@ export default function CategoryListTable() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
@@ -257,7 +253,6 @@ export default function CategoryListTable() {
         </div>
       </div>
 
-      {/* Reusable DataTable */}
       <DataTable
         columns={columns}
         data={filteredCategories}
@@ -269,7 +264,7 @@ export default function CategoryListTable() {
         toolbar={
           <div className="space-y-4 rounded-xl border p-4">
             <div className="flex flex-col gap-3 sm:flex-row">
-              {/* Search */}
+
               <div className="relative flex-1">
                 <Search
                   size={18}
@@ -285,7 +280,6 @@ export default function CategoryListTable() {
                 />
               </div>
 
-              {/* Status Filter */}
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}

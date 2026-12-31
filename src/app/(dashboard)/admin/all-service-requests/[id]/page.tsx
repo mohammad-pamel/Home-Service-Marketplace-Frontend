@@ -9,18 +9,6 @@ import { Button } from "@/components/ui/button";
 import { createAssignment, getAllProviders } from "@/api";
 import { Provider } from "@/types";
 
-// import { useEffect, useState } from "react";
-// import { useParams, useRouter } from "next/navigation";
-// import {
-//   createAssignment,
-//   getAllProviders,
-// } from "@/api/admin.api";
-// import type { Provider } from "@/types";
-
-// export function generateStaticParams() {
-//   return [];
-// }
-
 function formatDate(value: string | null) {
   if (!value) return "Not specified";
 
@@ -157,7 +145,7 @@ useEffect(() => {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      {/* Header and Actions */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold">Service Request Details</h1>
@@ -187,7 +175,6 @@ useEffect(() => {
         </div>
       </div>
 
-      {/* Request Information */}
       <section className="rounded-lg border p-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Request Information</h2>
@@ -216,7 +203,6 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Customer Information */}
       <section className="rounded-lg border p-5">
         <h2 className="mb-5 text-lg font-semibold">Customer Information</h2>
 
@@ -244,7 +230,6 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Service Information */}
       <section className="rounded-lg border p-5">
         <h2 className="mb-5 text-lg font-semibold">Service Information</h2>
 
@@ -258,7 +243,6 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Location Information */}
       <section className="rounded-lg border p-5">
         <h2 className="mb-5 text-lg font-semibold">Location Information</h2>
 
@@ -286,114 +270,6 @@ useEffect(() => {
           )}
       </section>
 
-      {/* Provider Assignments */}
-      {/* <section className="rounded-lg border p-5">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Provider Assignments</h2>
-          <span className="text-sm text-muted-foreground">
-            {request.assignments.length} assignment(s)
-          </span>
-        </div>
-
-        {request.assignments.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No provider has been assigned yet.
-          </p>
-        ) : (
-          <div className="space-y-4">
-            {(request.status === "PENDING" ||
-  request.status === "MATCHED") && (
-  <div className="mb-6 space-y-3 rounded-md border p-4">
-    <h3 className="font-semibold">Assign a Provider</h3>
-
-    <select
-      value={selectedProviderId}
-      onChange={(event) =>
-        setSelectedProviderId(event.target.value)
-      }
-      disabled={isAssigning}
-      className="w-full rounded-md border bg-background px-3 py-2"
-    >
-      <option value="">Select a provider</option>
-
-      {providers
-  .filter(
-    (provider) =>
-      !request.assignments.some(
-        (assignment) =>
-          assignment.providerId === provider.user.id,
-      ),
-  )
-  .map((provider) => (
-    <option key={provider.user.id} value={provider.user.id}>
-      {provider.user.name} — {provider.user.email}
-    </option>
-  ))}
-    </select>
-
-    <Button
-      onClick={handleAssignProvider}
-      disabled={isAssigning || !selectedProviderId}
-    >
-      {isAssigning ? "Assigning..." : "Assign Provider"}
-    </Button>
-
-    {assignError && (
-      <p className="text-sm text-red-500">{assignError}</p>
-    )}
-
-    {assignSuccess && (
-      <p className="text-sm text-green-600">{assignSuccess}</p>
-    )}
-  </div>
-)}
-            {request.assignments.map((assignment) => (
-              <div
-                key={assignment.id}
-                className="rounded-md border p-4"
-              >
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <Detail
-                    label="Provider Name"
-                    value={assignment.provider.name}
-                  />
-                  <Detail
-                    label="Provider Email"
-                    value={assignment.provider.email}
-                  />
-                  <Detail
-                    label="Provider Phone"
-                    value={assignment.provider.phone}
-                  />
-                  <Detail
-                    label="Assignment Status"
-                    value={assignment.status}
-                  />
-                  <Detail
-                    label="Assigned At"
-                    value={formatDate(assignment.assignedAt)}
-                  />
-                  <Detail
-                    label="Responded At"
-                    value={formatDate(assignment.respondedAt)}
-                  />
-                </div>
-
-                <div className="mt-4">
-                  <Button variant="outline" >
-                    <a href={`mailto:${assignment.provider.email}`}>
-                      Contact Provider
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section> */}
-
-      
-      {/* Provider Assignments */}
       <section className="rounded-lg border p-5">
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Provider Assignments</h2>
@@ -402,7 +278,6 @@ useEffect(() => {
           </span>
         </div>
 
-        {/* Assign Provider Form */}
         {(request.status === "PENDING" ||
           request.status === "MATCHED") && (
           <div className="mb-6 space-y-3 rounded-md border p-4">
@@ -460,7 +335,6 @@ useEffect(() => {
           </div>
         )}
 
-        {/* Existing Assignments */}
         {request.assignments.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No provider has been assigned yet.
@@ -512,8 +386,6 @@ useEffect(() => {
         )}
       </section>
 
-
-      {/* Booking Information */}
       <section className="rounded-lg border p-5">
         <h2 className="mb-5 text-lg font-semibold">Booking Information</h2>
 
@@ -552,7 +424,6 @@ useEffect(() => {
         )}
       </section>
 
-      {/* Bottom Action */}
       <div className="flex flex-wrap gap-3">
         <Button
           variant="outline"

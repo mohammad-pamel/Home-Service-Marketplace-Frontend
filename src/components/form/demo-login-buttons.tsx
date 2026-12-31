@@ -69,13 +69,11 @@ export default function DemoLoginButtons() {
     try {
       setActiveRole(account.role);
 
-      // Login with demo credentials
       await loginMutation.mutateAsync({
         email: account.email,
         password: account.password,
       });
 
-      // Fetch authenticated user
       const response = (await getMe()) as {
         data?: { role?: string };
         role?: string;
@@ -83,7 +81,6 @@ export default function DemoLoginButtons() {
 
       const role = response?.data?.role ?? response?.role;
 
-      // Verify expected role
       if (role !== account.role) {
         throw new Error(
           `This account does not have the expected ${account.role} role.`,
@@ -96,7 +93,6 @@ export default function DemoLoginButtons() {
         throw new Error("Dashboard route not found for this account.");
       }
 
-      // Update authenticated user cache
       queryClient.setQueryData(["user"], response);
 
       toast.add({

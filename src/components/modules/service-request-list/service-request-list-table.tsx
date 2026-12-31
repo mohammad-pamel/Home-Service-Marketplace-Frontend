@@ -88,7 +88,6 @@ export default function ServiceRequestListTable() {
 
   const requests = data?.data ?? [];
 
-  // URL update
   function updateURL(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
 
@@ -123,7 +122,6 @@ export default function ServiceRequestListTable() {
     router.replace(pathname, { scroll: false });
   }
 
-  // Search and filter
   const filteredRequests = useMemo(() => {
     const searchTerm = searchInput.trim().toLowerCase();
 
@@ -144,7 +142,6 @@ export default function ServiceRequestListTable() {
     });
   }, [requests, searchInput, statusFilter]);
 
-  // Sorting
   const sortedRequests = useMemo(() => {
     const sorted = [...filteredRequests];
 
@@ -192,7 +189,6 @@ export default function ServiceRequestListTable() {
     return sorted;
   }, [filteredRequests, sortBy]);
 
-  // Pagination
   const totalRequests = sortedRequests.length;
   const totalPages = Math.max(
     1,
@@ -220,7 +216,6 @@ export default function ServiceRequestListTable() {
     totalRequests,
   );
 
-  // Table columns
   const columns: DataTableColumn<(typeof requests)[number]>[] = [
     {
       key: "request",
@@ -398,7 +393,7 @@ export default function ServiceRequestListTable() {
       toolbar={
         <div className="space-y-4 rounded-xl border p-4">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {/* Search */}
+
             <div className="flex w-full flex-col gap-2 sm:flex-row">
               <div className="relative min-w-0 flex-1">
                 <Search
@@ -431,7 +426,6 @@ export default function ServiceRequestListTable() {
               </Button>
             </div>
 
-            {/* Status Filter */}
             <select
               value={statusFilter}
               onChange={(event) =>
@@ -449,7 +443,6 @@ export default function ServiceRequestListTable() {
               ))}
             </select>
 
-            {/* Sort */}
             <select
               value={sortBy}
               onChange={(event) =>
@@ -469,7 +462,6 @@ export default function ServiceRequestListTable() {
             </select>
           </div>
 
-          {/* Result Count and Reset */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
             <p className="text-sm text-muted-foreground">
               Showing{" "}

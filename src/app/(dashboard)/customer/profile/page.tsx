@@ -87,7 +87,7 @@ export default function CustomerProfilePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 md:p-6">
-      {/* Page Header */}
+
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">My Profile</h1>
@@ -107,9 +107,8 @@ export default function CustomerProfilePage() {
         </button>
       </div>
 
-      {/* Profile Card */}
       <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-        {/* Card Header */}
+
         <div className="border-b bg-muted/30 px-5 py-4 sm:px-7">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -126,14 +125,14 @@ export default function CustomerProfilePage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 p-5 sm:p-7">
-          {/* Profile Image */}
+
           <ProfileImageUpload
             imageUrl={profile?.imageUrl}
             userType="customer"
           />
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {/* Full Name */}
+
             <div className="space-y-2">
               <label htmlFor="name" className="text-sm font-medium">
                 Full Name
@@ -151,7 +150,6 @@ export default function CustomerProfilePage() {
               />
             </div>
 
-            {/* Phone */}
             <div className="space-y-2">
               <label htmlFor="phone" className="text-sm font-medium">
                 Phone Number
@@ -168,7 +166,6 @@ export default function CustomerProfilePage() {
             </div>
           </div>
 
-          {/* Email */}
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium">
               Email Address
@@ -185,7 +182,6 @@ export default function CustomerProfilePage() {
             </p>
           </div>
 
-          {/* Feedback */}
           {updateProfile.isError && (
             <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
               {updateProfile.error instanceof Error
@@ -200,7 +196,6 @@ export default function CustomerProfilePage() {
             </p>
           )}
 
-          {/* Submit */}
           <div className="flex justify-end border-t pt-5">
             <button
               type="submit"

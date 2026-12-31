@@ -194,11 +194,10 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-
 function AdminOverviewSkeleton() {
   return (
     <main className="space-y-8 p-4 md:p-6">
-      {/* Header */}
+
       <section className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="space-y-3">
           <Skeleton className="h-8 w-56" />
@@ -207,7 +206,6 @@ function AdminOverviewSkeleton() {
         <Skeleton className="h-5 w-48" />
       </section>
 
-      {/* Platform Statistics */}
       <section className="space-y-4">
         <Skeleton className="h-6 w-44" />
 
@@ -228,7 +226,6 @@ function AdminOverviewSkeleton() {
         </div>
       </section>
 
-      {/* Booking and Payment Overview */}
       <section className="grid gap-6 xl:grid-cols-2">
         {Array.from({ length: 2 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -260,14 +257,12 @@ function AdminOverviewSkeleton() {
         ))}
       </section>
 
-      {/* Analytics */}
       <section className="space-y-5">
         <div className="space-y-3">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-80 max-w-full" />
         </div>
 
-        {/* Revenue Chart */}
         <div className="space-y-5 rounded-xl border bg-card p-5">
           <div className="space-y-2">
             <Skeleton className="h-5 w-44" />
@@ -276,7 +271,6 @@ function AdminOverviewSkeleton() {
           <Skeleton className="h-[300px] w-full rounded-lg" />
         </div>
 
-        {/* Booking Charts */}
         <div className="grid gap-6 xl:grid-cols-2">
           {Array.from({ length: 2 }).map((_, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -291,7 +285,6 @@ function AdminOverviewSkeleton() {
         </div>
       </section>
 
-      {/* Recent Bookings and Payments */}
       <section className="grid gap-6 xl:grid-cols-2">
         {Array.from({ length: 2 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -328,7 +321,6 @@ function AdminOverviewSkeleton() {
     </main>
   );
 }
-
 
 export default function AdminOverviewPage() {
   const usersQuery = useGetAllUsers();
@@ -405,7 +397,6 @@ export default function AdminOverviewPage() {
     )
     .slice(0, 5);
 
-    // Last 6 months analytics
 const monthlyAnalytics = Array.from({ length: 6 }, (_, index) => {
   const date = new Date();
 
@@ -421,7 +412,6 @@ const monthlyAnalytics = Array.from({ length: 6 }, (_, index) => {
   };
 });
 
-// Monthly booking counts
 bookings.forEach((booking) => {
   const date = new Date(String(booking.createdAt ?? ""));
 
@@ -436,7 +426,6 @@ bookings.forEach((booking) => {
   }
 });
 
-// Monthly successful payment revenue
 payments.forEach((payment) => {
   if (!["SUCCESS", "PAID", "COMPLETED"].includes(getStatus(payment))) {
     return;
@@ -459,7 +448,6 @@ payments.forEach((payment) => {
   }
 });
 
-// Booking status distribution
 const bookingStatusData = [
   { name: "Pending", value: pendingBookings, color: "#EAB308" },
   { name: "Confirmed", value: confirmedBookings, color: "#3B82F6" },
@@ -490,7 +478,6 @@ const bookingStatusData = [
         </div>
       </section>
 
-      
 {hasError && (
   <div className="flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 sm:flex-row sm:items-center sm:justify-between">
     <div className="flex items-start gap-3 text-sm">
@@ -527,7 +514,6 @@ const bookingStatusData = [
     </button>
   </div>
 )}
-
 
       <section>
         <h2 className="mb-4 text-lg font-semibold">Platform Statistics</h2>
@@ -662,7 +648,6 @@ const bookingStatusData = [
         </div>
       </section>
 
-      {/* Analytics Dashboard */}
 <section className="space-y-5">
   <div>
     <h2 className="text-xl font-bold tracking-tight">
@@ -673,7 +658,6 @@ const bookingStatusData = [
     </p>
   </div>
 
-  {/* Revenue Chart */}
   <div className="rounded-xl border bg-card p-5">
     <div className="mb-5">
       <h3 className="font-semibold">Monthly Revenue Trend</h3>
@@ -682,7 +666,6 @@ const bookingStatusData = [
       </p>
     </div>
 
-   
 {monthlyAnalytics.some((item) => item.revenue > 0) ? (
   <div className="h-[300px] w-full">
     <ResponsiveContainer width="100%" height="100%">
@@ -720,7 +703,6 @@ const bookingStatusData = [
 
   </div>
 
-  {/* Booking Trend + Status Chart */}
   <div className="grid gap-6 xl:grid-cols-2">
     <div className="rounded-xl border bg-card p-5">
       <div className="mb-5">
@@ -730,7 +712,6 @@ const bookingStatusData = [
         </p>
       </div>
 
-      
 {monthlyAnalytics.some((item) => item.bookings > 0) ? (
   <div className="h-[280px] w-full">
     <ResponsiveContainer width="100%" height="100%">

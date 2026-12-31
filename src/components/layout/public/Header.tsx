@@ -43,7 +43,6 @@ export default function Header() {
   const role: UserRole | undefined = data?.data?.role;
   const dashboardUrl = role ? dashboardRoute[role] : undefined;
 
-  // Check active route
   const isActiveRoute = (url: string) => {
     if (url === "/") {
       return pathname === "/";
@@ -52,10 +51,8 @@ export default function Header() {
     return pathname === url || pathname.startsWith(`${url}/`);
   };
 
-  // Close mobile menu
   const closeMenu = () => setIsMenuOpen(false);
 
-  // Logout handler
   const handleLogout = () => {
     if (isLogoutLoading) return;
 
@@ -88,7 +85,6 @@ export default function Header() {
     });
   };
 
-  // Login navigation handler
   const handleLoginNavigation = () => {
     if (isLoginLoading) return;
 
@@ -101,7 +97,6 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
-        {/* Logo */}
         <Link
           href="/"
           onClick={closeMenu}
@@ -114,7 +109,6 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop & Tablet Navigation */}
         <nav className="hidden items-center gap-3 md:flex lg:gap-5">
           {routes.map((route) => {
             const active = isActiveRoute(route.url);
@@ -139,7 +133,6 @@ export default function Header() {
             );
           })}
 
-          {/* Dashboard */}
           {dashboardUrl && (
             <Link
               href={dashboardUrl}
@@ -157,7 +150,6 @@ export default function Header() {
           )}
         </nav>
 
-        {/* Desktop Authentication */}
         <div className="hidden items-center md:flex">
           {!isLoading && !data && (
             <Button
@@ -195,7 +187,6 @@ export default function Header() {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -240,7 +231,6 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       {isMenuOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 shadow-md md:hidden">
           <nav className="flex flex-col gap-1">
@@ -271,7 +261,6 @@ export default function Header() {
               );
             })}
 
-            {/* Mobile Dashboard */}
             {dashboardUrl && (
               <Link
                 href={dashboardUrl}
@@ -295,7 +284,6 @@ export default function Header() {
               </Link>
             )}
 
-            {/* Mobile Login */}
             {!isLoading && !data && (
               <Button
                 type="button"
@@ -314,7 +302,6 @@ export default function Header() {
               </Button>
             )}
 
-            {/* Mobile Logout */}
             {!isLoading && data && (
               <div className="mt-2">
                 <Button

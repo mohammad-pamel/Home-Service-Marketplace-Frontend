@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import EstimateCardSkeleton from "@/components/shared/estimate.card.skeleton";
-// import EstimateCardSkeleton from "@/components/shared/estimate-card-skeleton";
 
 type FormItem = {
   description: string;
@@ -52,19 +51,6 @@ export default function ProviderMyEstimatesPage() {
   const existingBookingIds = new Set(
     estimates.map((estimate) => estimate.bookingId),
   );
-
-  // const availableBookings = bookings.filter(
-  //   (booking) =>
-  //     booking.status !== "CANCELLED" &&
-  //     booking.status !== "COMPLETED" &&
-  //     !existingBookingIds.has(booking.id),
-  // );
-
-  // const availableBookings = bookings.filter((booking) => {
-  //   const hasEstimate = Boolean(booking.estimate);
-
-  //   return booking.status === "CONFIRMED" && !hasEstimate;
-  // });
 
   const availableBookings = bookings.filter((booking) => {
     const hasEstimate = Boolean(booking.estimate);
@@ -253,13 +239,12 @@ export default function ProviderMyEstimatesPage() {
   if (estimatesQuery.isLoading || bookingsQuery.isLoading) {
     return (
       <main className="space-y-6 p-4 sm:p-6">
-        {/* Page Header */}
+
         <div className="space-y-3">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-4 w-72 max-w-full" />
         </div>
 
-        {/* Create Estimate Form Skeleton */}
         <div className="space-y-5 rounded-lg border bg-card p-5">
           <Skeleton className="h-6 w-48" />
 
@@ -298,7 +283,6 @@ export default function ProviderMyEstimatesPage() {
           <Skeleton className="h-10 w-36" />
         </div>
 
-        {/* Estimate History Skeleton */}
         <div className="space-y-4">
           <Skeleton className="h-6 w-40" />
 
@@ -330,7 +314,6 @@ export default function ProviderMyEstimatesPage() {
         </p>
       </div>
 
-      {/* Create Estimate Form */}
       <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border p-5">
         <h2 className="text-lg font-semibold">
           {editingEstimateId ? "Update Estimate" : "Create New Estimate"}
@@ -350,13 +333,6 @@ export default function ProviderMyEstimatesPage() {
           >
             <option value="">Select a booking</option>
 
-            {/* {availableBookings.map((booking) => (
-              <option key={booking.id} value={booking.id}>
-                {booking.customer?.name ?? "Customer"} —{" "}
-                {booking.serviceRequest?.service?.name ?? "Service"} (
-                {booking.id.slice(0, 8)})
-              </option>
-            ))} */}
             {availableBookings.map((booking) => (
               <option key={booking.id} value={booking.id}>
                 {booking.serviceRequest?.service?.name} -{" "}
@@ -372,7 +348,6 @@ export default function ProviderMyEstimatesPage() {
           )}
         </div>
 
-        {/* Estimate Items */}
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-semibold">Estimate Items</h3>
@@ -468,7 +443,6 @@ export default function ProviderMyEstimatesPage() {
           ))}
         </div>
 
-        {/* Tax and Discount */}
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor="tax" className="text-sm font-medium">
@@ -499,7 +473,6 @@ export default function ProviderMyEstimatesPage() {
           </div>
         </div>
 
-        {/* Notes */}
         <div className="space-y-2">
           <label htmlFor="notes" className="text-sm font-medium">
             Notes
@@ -515,7 +488,6 @@ export default function ProviderMyEstimatesPage() {
           />
         </div>
 
-        {/* Expiration */}
         <div className="space-y-2">
           <label htmlFor="expiresAt" className="text-sm font-medium">
             Expiration Date (Optional)
@@ -528,7 +500,6 @@ export default function ProviderMyEstimatesPage() {
           />
         </div>
 
-        {/* Total */}
         <div className="space-y-2 rounded-lg bg-muted p-4">
           <div className="flex justify-between text-sm">
             <span>Subtotal</span>
@@ -569,7 +540,6 @@ export default function ProviderMyEstimatesPage() {
         )}
       </form>
 
-      {/* Existing Estimates */}
       <div className="space-y-4">
         <h2 className="text-lg font-semibold">Estimate History</h2>
 

@@ -69,7 +69,6 @@ export default function BookingListTable() {
     });
   }, [bookings, search, statusFilter]);
 
-  // DataTable Columns
   const columns: DataTableColumn<Booking>[] = [
     {
       key: "bookingId",
@@ -166,7 +165,7 @@ export default function BookingListTable() {
 
   return (
     <div className="space-y-4">
-      {/* Search and Filters */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Input
           placeholder="Search booking, customer, provider, or service..."
@@ -209,7 +208,6 @@ export default function BookingListTable() {
         Total bookings: {filteredBookings.length}
       </p>
 
-      {/* Reusable DataTable */}
       <DataTable
         columns={columns}
         data={filteredBookings}

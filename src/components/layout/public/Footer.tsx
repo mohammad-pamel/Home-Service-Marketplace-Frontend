@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="flex flex-wrap gap-5 text-sm text-gray-600">
             <Link href="/" className="hover:text-green-600">Home</Link>
             <Link href="/services" className="hover:text-green-600">Services</Link>
-            {/* <Link href="/about-us" className="hover:text-green-600">About Us</Link> */}
+
             <Link href="/login" className="hover:text-green-600">Login</Link>
           </div>
 

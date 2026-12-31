@@ -1,5 +1,5 @@
 
-// import Logo from "@/assets/svg/Logo";
+
 import Logo from "@/assests/svg/logo";
 import VerifyAccountForm from "@/components/form/verify-account-form";
 import Link from "next/link";

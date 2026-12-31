@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function CustomerProfileSkeleton() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 md:p-6">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-2">
           <Skeleton className="h-7 w-36" />
@@ -13,9 +13,8 @@ export default function CustomerProfileSkeleton() {
         <Skeleton className="h-10 w-28 rounded-lg" />
       </div>
 
-      {/* Profile Form */}
       <div className="space-y-6 rounded-xl border p-5 sm:p-7">
-        {/* Profile Heading */}
+
         <div className="flex items-center gap-4">
           <Skeleton className="h-14 w-14 rounded-full" />
           <div className="space-y-2">
@@ -24,7 +23,6 @@ export default function CustomerProfileSkeleton() {
           </div>
         </div>
 
-        {/* Form Fields */}
         <div className="space-y-5">
           {Array.from({ length: 3 }).map((_, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>

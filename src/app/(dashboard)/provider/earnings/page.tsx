@@ -49,31 +49,6 @@ function getStatusStyle(status: string) {
   }
 }
 
-// function SummaryCard({
-//   title,
-//   value,
-//   icon: Icon,
-//   description,
-// }: {
-//   title: string;
-//   value: string;
-//   icon: React.ElementType;
-//   description: string;
-// }) {
-//   return (
-//     <div className="rounded-xl border bg-card p-5">
-//       <div className="flex items-center justify-between gap-3">
-//         <p className="text-sm text-muted-foreground">{title}</p>
-//         <div className="rounded-lg bg-muted p-2">
-//           <Icon className="h-5 w-5 text-muted-foreground" />
-//         </div>
-//       </div>
-//       <h2 className="mt-3 text-2xl font-bold">{value}</h2>
-//       <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-//     </div>
-//   );
-// }
-
 export default function ProviderEarningsPage() {
   const {
     data: paymentResponse,
@@ -218,7 +193,7 @@ export default function ProviderEarningsPage() {
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      {/* Header */}
+
       {isLoading ? (
   <div className="space-y-3">
     <Skeleton className="h-8 w-48" />
@@ -233,8 +208,6 @@ export default function ProviderEarningsPage() {
   </div>
 )}
 
-      {/* Earnings Summary */}
-      {/* Earnings Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
           title="Total Earnings"
@@ -269,7 +242,6 @@ export default function ProviderEarningsPage() {
         />
       </div>
 
-      {/* Payment History */}
       {isLoading ? (
   <div className="space-y-4">
     <Skeleton className="h-8 w-48" />
@@ -302,7 +274,7 @@ export default function ProviderEarningsPage() {
               : "Try changing your search term or filters."
           }
           caption={`Showing ${filteredPayments.length} of ${payments.length} payments`}
-          
+
 toolbar={
   isLoading ? (
     <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -364,6 +336,6 @@ toolbar={
 
         />
       </div>
-    // </div>
+
   );
 }

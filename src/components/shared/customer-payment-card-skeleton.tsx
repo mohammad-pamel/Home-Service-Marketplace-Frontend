@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function CustomerPaymentCardSkeleton() {
   return (
     <article className="space-y-5 rounded-xl border p-5">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row">
         <div className="flex items-start gap-3">
           <Skeleton className="h-11 w-11 rounded-lg" />
@@ -21,7 +21,6 @@ export default function CustomerPaymentCardSkeleton() {
         </div>
       </div>
 
-      {/* Payment Details */}
       <div className="grid gap-4 border-t pt-4 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>

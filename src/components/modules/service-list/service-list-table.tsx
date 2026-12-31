@@ -214,7 +214,6 @@ export default function ServiceListTable() {
   const isSaving =
     createMutation.isPending || updateMutation.isPending;
 
-  // Reusable DataTable Columns
   const columns: DataTableColumn<Service>[] = [
     {
       key: "service",
@@ -280,7 +279,6 @@ export default function ServiceListTable() {
 
   return (
     <section className="space-y-6">
-      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Services</h1>
@@ -298,7 +296,6 @@ export default function ServiceListTable() {
         </Button>
       </div>
 
-      {/* Create / Update Form */}
       {isFormOpen && (
         <div className="rounded-lg border p-5">
           <h2 className="mb-4 text-lg font-semibold">
@@ -307,7 +304,6 @@ export default function ServiceListTable() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid gap-4 md:grid-cols-2">
-              {/* Category */}
               <div className="space-y-1">
                 <label
                   htmlFor="service-category"
@@ -338,7 +334,6 @@ export default function ServiceListTable() {
                 </select>
               </div>
 
-              {/* Service Name */}
               <div className="space-y-1">
                 <label
                   htmlFor="service-name"
@@ -359,7 +354,6 @@ export default function ServiceListTable() {
                 />
               </div>
 
-              {/* Slug */}
               <div className="space-y-1">
                 <label
                   htmlFor="service-slug"
@@ -383,7 +377,6 @@ export default function ServiceListTable() {
                 />
               </div>
 
-              {/* Base Price */}
               <div className="space-y-1">
                 <label
                   htmlFor="service-price"
@@ -410,7 +403,6 @@ export default function ServiceListTable() {
                 />
               </div>
 
-              {/* Duration */}
               <div className="space-y-1">
                 <label
                   htmlFor="service-duration"
@@ -437,7 +429,6 @@ export default function ServiceListTable() {
               </div>
             </div>
 
-            {/* Description */}
             <div className="space-y-1">
               <label
                 htmlFor="service-description"
@@ -467,7 +458,6 @@ export default function ServiceListTable() {
               </p>
             )}
 
-            {/* Form Actions */}
             <div className="flex flex-wrap gap-3">
               <Button type="submit" disabled={isSaving}>
                 {isSaving
@@ -490,7 +480,6 @@ export default function ServiceListTable() {
         </div>
       )}
 
-      {/* Services DataTable */}
       {isError ? (
         <p role="alert" className="py-8 text-center text-red-600">
           Failed to load services. Please try again.

@@ -1,4 +1,4 @@
-// import PaymentListTable from "@/components/modules/payment-list/payment-list-table";
+
 
 import PaymentListTable from "@/components/modules/payment-list/payment-list-table";
 
@@ -12,7 +12,6 @@ export default function AdminPaymentsPage() {
         </p>
       </div>
 
-      {/* <PaymentListTable /> */}
       <PaymentListTable></PaymentListTable>
     </div>
   );

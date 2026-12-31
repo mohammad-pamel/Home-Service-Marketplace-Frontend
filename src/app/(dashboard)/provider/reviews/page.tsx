@@ -31,7 +31,7 @@ function RatingStars({ rating }: { rating: number }) {
 function ReviewsPageSkeleton() {
   return (
     <main className="space-y-6 p-4 md:p-6">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row">
         <div className="space-y-3">
           <Skeleton className="h-8 w-40" />
@@ -40,7 +40,6 @@ function ReviewsPageSkeleton() {
         <Skeleton className="h-10 w-28 rounded-lg" />
       </div>
 
-      {/* Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -51,13 +50,11 @@ function ReviewsPageSkeleton() {
         ))}
       </div>
 
-      {/* Reviews Heading */}
       <div className="space-y-2">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-72 max-w-full" />
       </div>
 
-      {/* Review Cards */}
       <div className="space-y-4">
         {Array.from({ length: 3 }).map((_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
@@ -83,18 +80,15 @@ function formatDate(value?: string | null) {
 }
 
 export default function ProviderReviewsPage() {
-  // Get logged-in provider profile
+
   const {
     data: profile,
     isLoading: profileLoading,
     isError: profileError,
   } = useMyProviderProfile();
 
-  // Provider Profile ID
-  // const providerId = profile?.id;
   const providerId = profile?.userId;
 
-  // Get reviews using Provider Profile ID
   const {
     data: reviewResponse,
     isLoading: reviewsLoading,
@@ -104,17 +98,14 @@ export default function ProviderReviewsPage() {
     isFetching,
   } = useProviderReviews(providerId ?? "");
 
-  // Extract reviews
   const reviews = Array.isArray(reviewResponse?.data)
     ? reviewResponse.data
     : [];
 
-  // Loading state
   if (profileLoading) {
     return <ReviewsPageSkeleton />;
   }
 
-  // Profile error
   if (profileError || !providerId) {
     return (
       <div className="rounded-xl border p-8 text-center">
@@ -130,12 +121,10 @@ export default function ProviderReviewsPage() {
     );
   }
 
-  // Reviews loading
   if (reviewsLoading) {
     return <ReviewsPageSkeleton />;
   }
 
-  // Reviews error
   if (reviewsError) {
     return (
       <div className="rounded-xl border p-8 text-center">
@@ -156,19 +145,17 @@ export default function ProviderReviewsPage() {
     );
   }
 
-  // Calculate average rating
   const averageRating =
     reviews.length > 0
       ? reviews.reduce((total, review) => total + review.rating, 0) /
         reviews.length
       : 0;
 
-  // Positive reviews
   const positiveReviews = reviews.filter((review) => review.rating >= 4).length;
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">My Reviews</h1>
@@ -189,7 +176,6 @@ export default function ProviderReviewsPage() {
         </button>
       </div>
 
-      {/* Summary Cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         <SummaryCard title="Total Reviews" value={reviews.length} />
 
@@ -201,7 +187,6 @@ export default function ProviderReviewsPage() {
         <SummaryCard title="Positive Reviews" value={positiveReviews} />
       </div>
 
-      {/* Customer Reviews */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">Customer Reviews</h2>

@@ -20,9 +20,6 @@ import {
   verifyProvider,
 } from "@/api/admin.api";
 
-
-// Users 
-
 export function useGetAllUsers() {
   return useQuery({
     queryKey: ["users"],
@@ -30,9 +27,6 @@ export function useGetAllUsers() {
     retry: false,
   });
 }
-
-
-//Categories
 
 export function useGetAllCategories() {
   return useQuery({
@@ -75,9 +69,6 @@ export function useDeleteCategory() {
   });
 }
 
-
-// Service
-
 export function useGetAllServices() {
   return useQuery({
     queryKey: ["services"],
@@ -119,9 +110,6 @@ export function useDeleteService() {
   });
 }
 
-
-// Providers
-
 export function useGetAllProviders() {
   return useQuery({
     queryKey: ["providers"],
@@ -150,21 +138,12 @@ export function useUnverifyProvider() {
   });
 }
 
-
-// Service Request
-
-
 export function useGetAllServiceRequests() {
   return useQuery({
     queryKey: ["service-requests"],
     queryFn: getAllServiceRequests,
   });
 }
-
-
-
-// Bookings
-
 
 export function useGetAllBookings() {
   return useQuery({
@@ -173,19 +152,12 @@ export function useGetAllBookings() {
   });
 }
 
-
-// Payments
-
 export function useGetAllPayments() {
   return useQuery({
     queryKey: ["admin-payments"],
     queryFn: getAllPayments,
   });
 }
-
-
-// Availability
-
 
 export function useGetAllAvailability() {
   return useQuery({
@@ -194,18 +166,12 @@ export function useGetAllAvailability() {
   });
 }
 
-
-// Estimates
-
 export function useGetAllEstimates() {
   return useQuery({
     queryKey: ["admin-estimates"],
     queryFn: getAllEstimates,
   });
 }
-
-
-// Work Logs
 
 export function useGetAllWorkLogs() {
   return useQuery({

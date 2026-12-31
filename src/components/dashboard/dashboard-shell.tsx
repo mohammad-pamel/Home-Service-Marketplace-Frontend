@@ -27,21 +27,3 @@ export default function DashboardShell({
     </SidebarProvider>
   );
 }
-
-
-// import { ReactNode } from "react";
-// import { UserRole } from "@/types";
-
-// export default function DashboardShell({
-//   children,
-//   role,
-// }: {
-//   children: ReactNode;
-//   role: UserRole;
-// }) {
-//   return (
-//     <div>
-//       {children}
-//     </div>
-//   );
-// }

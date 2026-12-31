@@ -14,7 +14,6 @@ import {
   Wrench,
 } from "lucide-react";
 
-// import Header from "@/components/layout/Header";
 import { usePublicServiceDetails } from "@/hooks/public.hook";
 
 interface Provider {
@@ -57,7 +56,6 @@ export default function ServiceDetailsPage() {
   const { data, isLoading, isError } =
     usePublicServiceDetails(serviceId);
 
-  // API response: { data: service }
   const service = data?.data as Service | undefined;
 
   const providers = service?.providers ?? [];
@@ -76,7 +74,7 @@ export default function ServiceDetailsPage() {
   if (isLoading) {
     return (
       <>
-        {/* <Header /> */}
+
         <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="animate-pulse space-y-6">
             <div className="h-8 w-48 rounded bg-gray-200" />
@@ -93,7 +91,7 @@ export default function ServiceDetailsPage() {
   if (isError || !service) {
     return (
       <>
-        {/* <Header /> */}
+
         <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
           <Wrench className="mb-4 h-14 w-14 text-gray-300" />
 
@@ -119,10 +117,9 @@ export default function ServiceDetailsPage() {
 
   return (
     <>
-      {/* <Header /> */}
 
       <main className="min-h-screen bg-gray-50">
-        {/* Breadcrumb */}
+
         <section className="border-b bg-white">
           <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500">
@@ -155,9 +152,9 @@ export default function ServiceDetailsPage() {
           </Link>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {/* Main Details */}
+
             <div className="space-y-8 lg:col-span-2">
-              {/* Service Header */}
+
               <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
                 <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-green-50">
                   <Wrench className="h-8 w-8 text-green-600" />
@@ -209,7 +206,6 @@ export default function ServiceDetailsPage() {
                 </div>
               </section>
 
-              {/* About Service */}
               <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
                 <h2 className="text-xl font-bold text-gray-900">
                   About This Service
@@ -235,7 +231,6 @@ export default function ServiceDetailsPage() {
                 </div>
               </section>
 
-              {/* Providers */}
               <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -336,7 +331,6 @@ export default function ServiceDetailsPage() {
               </section>
             </div>
 
-            {/* Price & Request Card */}
             <aside className="lg:col-span-1">
               <div className="sticky top-24 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <p className="text-sm font-medium text-gray-500">
@@ -378,7 +372,7 @@ export default function ServiceDetailsPage() {
 
                 {service.isActive ? (
                   <Link
-                    // href={`/customer/service-requests/new?serviceId=${service.id}`}
+
                     href={`/customer/create-request`}
                     className="mt-7 flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3.5 font-semibold text-white transition hover:bg-green-700"
                   >

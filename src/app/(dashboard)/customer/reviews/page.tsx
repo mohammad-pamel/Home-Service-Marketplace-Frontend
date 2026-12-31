@@ -145,7 +145,7 @@ export default function CustomerReviewsPage() {
       setRating(5);
       setComment("");
     } catch {
-      // Mutation error is handled below.
+
     }
   }
 
@@ -155,7 +155,7 @@ export default function CustomerReviewsPage() {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      {/* Header */}
+
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-2">
           {reviewsLoading || bookingsLoading ? (
@@ -188,7 +188,6 @@ export default function CustomerReviewsPage() {
         )}
       </div>
 
-      {/* Summary */}
       <div className="grid gap-4 sm:grid-cols-3">
         <SummaryCard
           title="Total Reviews"
@@ -207,7 +206,6 @@ export default function CustomerReviewsPage() {
         />
       </div>
 
-      {/* Pending Reviews */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">Pending Reviews</h2>
@@ -277,7 +275,6 @@ export default function CustomerReviewsPage() {
         )}
       </section>
 
-      {/* Review Form */}
       {selectedBooking && (
         <div className="rounded-xl border p-5">
           <div className="mb-5 flex items-center justify-between gap-3">
@@ -383,7 +380,6 @@ export default function CustomerReviewsPage() {
         </div>
       )}
 
-      {/* My Reviews */}
       <section className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold">My Submitted Reviews</h2>
