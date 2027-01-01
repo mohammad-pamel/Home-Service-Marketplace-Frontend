@@ -64,6 +64,18 @@ The application has three main user roles:
 -   Email/password authentication.
 -   Google authentication integration.
 -   Password recovery and account verification flows.
+-   AI-powered Home Service Assistant chat widget on the home page,
+    service catalog and service detail pages:
+    -   Ask in natural language for a service or provider recommendation.
+    -   Quick-prompt chips for common repair requests.
+    -   Formatted answers with bold text, bullet lists and numbered steps.
+    -   Inline provider cards showing experience, service area, offered
+        services and today's availability, with links to browse services or
+        create a request.
+    -   Multi-turn conversations with a session ID and a "New chat" reset.
+    -   Enter to send, Shift+Enter for a new line, Escape to close,
+        1000-character message limit and clear error/timeout feedback.
+    -   Light and dark theme support.
 
 ### Customer Dashboard
 
@@ -117,6 +129,33 @@ A typical workflow is:
 
 The exact status transitions depend on the backend business rules.
 
+### AI Chat Assistant
+
+The floating chat widget (`src/components/modules/chat/chat-widget.tsx`) gives
+visitors a natural-language way to find matching home-service providers
+without browsing the full catalog. It is available on `/`, `/services` and
+`/services/[id]`.
+
+How it works:
+
+1.  The visitor types a request (for example, "Washing Machine Repair") or
+    selects a quick prompt.
+2.  The frontend sends `POST /api/v1/chat` with `{ message, sessionId? }`
+    through the configured `NEXT_PUBLIC_API_BASE_URL` (90-second timeout).
+3.  The backend uses embedding-based vector search (pgvector) with a
+    database keyword fallback to find relevant providers, then generates a
+    grounded answer with an OpenRouter chat model via LangChain.js.
+    Conversation history is stored in Redis per `sessionId` (1-hour TTL).
+4.  The response returns `{ sessionId, answer, providers }`. Only verified
+    active providers are included, with their experience, service area,
+    services and today's availability.
+5.  The widget renders the formatted answer, provider cards and shortcut
+    links to `/services` and `/customer/create-request`.
+
+The AI provider credentials and vector index live on the backend; the
+frontend needs only `NEXT_PUBLIC_API_BASE_URL`. See the backend README and
+`npm run index:providers` for indexing provider data.
+
 ### Payment
 
 The backend project includes payment records and payment status
@@ -142,6 +181,7 @@ environment. Never publish them in this README or in source control.
 -   Recharts
 -   Lucide React
 -   ofetch for API requests
+-   next-themes for light/dark mode with system preference and persistence
 
 ### Backend
 
@@ -157,6 +197,9 @@ environment. Never publish them in this README or in source control.
 -   Nodemailer and EJS for email-related functionality
 -   Multer for file uploads
 -   Google authentication integration
+-   LangChain.js and OpenRouter for the AI chat assistant (chat models
+    with fallback models and embeddings)
+-   pgvector / Redis for provider vector search and chat session history
 
 ### Deployment
 
@@ -292,18 +335,35 @@ cd home-service-marketplace-frontend
 npm install
 ```
 
-Create a `.env` file in the frontend root:
+Copy `.env.example` to `.env` in the frontend root and fill in the values:
+
+``` bash
+cp .env.example .env
+```
 
 ``` env
 NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api/v1
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-oauth-client-id
+NEXT_PUBLIC_DEMO_ADMIN_EMAIL=admin.demo@homeservice.com
+NEXT_PUBLIC_DEMO_ADMIN_PASSWORD=replace-with-demo-admin-password
+NEXT_PUBLIC_DEMO_CUSTOMER_EMAIL=customer.demo@homeservice.com
+NEXT_PUBLIC_DEMO_CUSTOMER_PASSWORD=replace-with-demo-customer-password
+NEXT_PUBLIC_DEMO_PROVIDER_EMAIL=provider.demo@homeservice.com
+NEXT_PUBLIC_DEMO_PROVIDER_PASSWORD=replace-with-demo-provider-password
 ```
 
-For production, the frontend environment variable should point to the
-deployed backend API base URL:
+For production, `NEXT_PUBLIC_API_BASE_URL` should point to the deployed
+backend API base URL:
 
 ``` env
 NEXT_PUBLIC_API_BASE_URL=https://home-service-marketplace-backend.vercel.app/api/v1
 ```
+
+The AI chat widget uses this API base URL and does not require any AI key in
+the frontend `.env`. To enable it, configure `OPENROUTER_API_KEY`,
+`OPENROUTER_CHAT_MODEL`, `OPENROUTER_FALLBACK_CHAT_MODELS`,
+`OPENROUTER_EMBEDDING_MODEL`, `DATABASE_URL` and `REDIS_*` in the backend
+`.env` and index the provider data (`npm run index:providers` in the backend).
 
 Start the frontend:
 
@@ -376,6 +436,9 @@ backend route files.
                                       ratings
 
   Work Logs                           Provider work progress records
+
+  Chat                                AI assistant for service and
+                                      provider recommendations
   -----------------------------------------------------------------------
 
 ### Example Routes
@@ -396,6 +459,8 @@ during development:
 
 /api/v1/providers
 /api/v1/providers/profile
+
+/api/v1/chat
 ```
 
 These are route examples, not a complete API specification. Refer to the
@@ -450,9 +515,11 @@ branch normally triggers a new deployment automatically.
 
 ## Environment and Security Notes
 
--   Do not commit `.env` files.
+-   Do not commit `.env` files; use `.env.example` as the template.
 -   Keep database URLs, JWT secrets, email credentials, Google OAuth
-    secrets and payment gateway credentials private.
+    secrets, OpenRouter AI keys and payment gateway credentials private.
+-   Never expose `OPENROUTER_API_KEY` with a `NEXT_PUBLIC_` prefix; the
+    AI chat assistant calls the backend `/api/v1/chat` endpoint instead.
 -   Use separate credentials for development and production.
 -   Do not use a shared demo administrator account for real operations.
 -   Change or disable the demo administrator password before making the
@@ -477,6 +544,8 @@ Before presenting the project, verify:
 -   Payment success, failure and cancellation flows.
 -   File upload and image rendering.
 -   Review submission and provider rating updates.
+-   AI chat assistant: service queries, provider recommendations, session
+    continuity, new chat reset and error/timeout states.
 -   Production CORS and cookie behavior.
 
 ## Future Improvements
