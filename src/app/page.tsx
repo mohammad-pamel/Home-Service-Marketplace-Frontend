@@ -88,25 +88,25 @@ export default function HomePage() {
   );
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-white dark:bg-background text-gray-900 dark:text-foreground">
       <Header />
 
-      <section className="bg-green-50">
+      <section className="bg-green-50 dark:bg-green-500/15">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
+            <span className="inline-flex items-center gap-2 rounded-full bg-green-100 dark:bg-green-500/20 px-4 py-2 text-sm font-semibold text-green-700 dark:text-green-400">
               <CheckCircle2 size={16} />
               Your Trusted Home Service Partner
             </span>
 
             <h1 className="mt-6 text-4xl font-extrabold leading-tight md:text-6xl">
               Professional Home Services,
-              <span className="text-green-600">
+              <span className="text-green-600 dark:text-green-400">
                 {" "}Just a Click Away.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl leading-8 text-gray-600">
+            <p className="mt-6 max-w-xl leading-8 text-gray-600 dark:text-muted-foreground">
               Find trusted professionals for your home.
               Explore available services, request assistance,
               and manage your bookings in one place.
@@ -123,20 +123,20 @@ export default function HomePage() {
 
               <Link
                 href="/about-us"
-                className="rounded-lg border border-green-600 px-6 py-3.5 font-semibold text-green-700 hover:bg-green-100"
+                className="rounded-lg border border-green-600 px-6 py-3.5 font-semibold text-green-700 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-500/25"
               >
                 Learn More
               </Link>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-6 text-sm text-gray-600">
+            <div className="mt-9 flex flex-wrap gap-6 text-sm text-gray-600 dark:text-muted-foreground">
               <span className="flex items-center gap-2">
-                <ShieldCheck className="text-green-600" size={18} />
+                <ShieldCheck className="text-green-600 dark:text-green-400" size={18} />
                 Trusted Professionals
               </span>
 
               <span className="flex items-center gap-2">
-                <Clock className="text-green-600" size={18} />
+                <Clock className="text-green-600 dark:text-green-400" size={18} />
                 Easy Booking
               </span>
             </div>
@@ -148,16 +148,16 @@ export default function HomePage() {
               alt="Home service professional"
               className="h-[350px] w-full rounded-3xl object-cover shadow-xl md:h-[470px]"
             />
-            <div className="absolute -bottom-5 left-5 rounded-xl bg-white p-4 shadow-lg">
+            <div className="absolute -bottom-5 left-5 rounded-xl bg-white dark:bg-card p-4 shadow-lg">
               <div className="flex items-center gap-3">
                 <Star
                   size={25}
-                  className="text-green-600"
+                  className="text-green-600 dark:text-green-400"
                   fill="currentColor"
                 />
                 <div>
                   <p className="font-bold">Quality Service</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-muted-foreground">
                     Professionals you can trust
                   </p>
                 </div>
@@ -169,11 +169,11 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="text-center">
-          <p className="font-semibold text-green-600">OUR CATEGORIES</p>
+          <p className="font-semibold text-green-600 dark:text-green-400">OUR CATEGORIES</p>
           <h2 className="mt-2 text-3xl font-bold md:text-4xl">
             Explore Service Categories
           </h2>
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-gray-500 dark:text-muted-foreground">
             Find the right service for your home.
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                 key={index}
-                className="h-36 animate-pulse rounded-xl bg-gray-100"
+                className="h-36 animate-pulse rounded-xl bg-gray-100 dark:bg-muted"
               />
             ))}
           </div>
@@ -193,7 +193,7 @@ export default function HomePage() {
             Unable to load categories.
           </p>
         ) : activeCategories.length === 0 ? (
-          <p className="mt-10 text-center text-gray-500">
+          <p className="mt-10 text-center text-gray-500 dark:text-muted-foreground">
             No categories are available right now.
           </p>
         ) : (
@@ -202,9 +202,9 @@ export default function HomePage() {
               <Link
                 key={category.id}
                 href={`/services?category=${encodeURIComponent(category.id)}`}
-                className="group rounded-2xl border border-gray-100 p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-lg"
+                className="group rounded-2xl border border-gray-100 dark:border-border p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-200 dark:hover:border-green-800 hover:shadow-lg"
               >
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-green-50 text-green-600">
+                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-green-50 dark:bg-green-500/15 text-green-600 dark:text-green-400">
                   {category.image ? (
                     <img
                       src={category.image}
@@ -220,11 +220,11 @@ export default function HomePage() {
                   {category.name}
                 </h3>
 
-                <p className="mt-2 line-clamp-2 text-sm text-gray-500">
+                <p className="mt-2 line-clamp-2 text-sm text-gray-500 dark:text-muted-foreground">
                   {category.description || "Explore available services."}
                 </p>
 
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green-600">
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-green-600 dark:text-green-400">
                   Explore
                   <ArrowRight
                     size={16}
@@ -237,24 +237,24 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="bg-gray-50 py-20">
+      <section className="bg-gray-50 dark:bg-muted/30 py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-semibold text-green-600">
+              <p className="font-semibold text-green-600 dark:text-green-400">
                 FEATURED SERVICES
               </p>
               <h2 className="mt-2 text-3xl font-bold md:text-4xl">
                 Popular Home Services
               </h2>
-              <p className="mt-3 text-gray-500">
+              <p className="mt-3 text-gray-500 dark:text-muted-foreground">
                 Discover services available on our platform.
               </p>
             </div>
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 font-semibold text-green-600 hover:underline"
+              className="inline-flex items-center gap-2 font-semibold text-green-600 dark:text-green-400 hover:underline"
             >
               View All Services
               <ArrowRight size={17} />
@@ -267,7 +267,7 @@ export default function HomePage() {
                 <div
                   // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                   key={index}
-                  className="h-64 animate-pulse rounded-xl bg-gray-200"
+                  className="h-64 animate-pulse rounded-xl bg-gray-200 dark:bg-muted"
                 />
               ))}
             </div>
@@ -276,7 +276,7 @@ export default function HomePage() {
               Unable to load services.
             </p>
           ) : services.length === 0 ? (
-            <p className="mt-10 text-center text-gray-500">
+            <p className="mt-10 text-center text-gray-500 dark:text-muted-foreground">
               No services are available right now.
             </p>
           ) : (
@@ -284,14 +284,14 @@ export default function HomePage() {
               {services.map((service) => (
                 <article
                   key={service.id}
-                  className="overflow-hidden rounded-xl border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                  className="overflow-hidden rounded-xl border bg-white dark:bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="flex h-36 items-center justify-center bg-green-50">
-                    <Wrench size={40} className="text-green-600" />
+                  <div className="flex h-36 items-center justify-center bg-green-50 dark:bg-green-500/15">
+                    <Wrench size={40} className="text-green-600 dark:text-green-400" />
                   </div>
 
                   <div className="p-5">
-                    <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                    <span className="rounded-full bg-green-100 dark:bg-green-500/20 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400">
                       {service.category?.name ?? "Home Service"}
                     </span>
 
@@ -299,15 +299,15 @@ export default function HomePage() {
                       {service.name}
                     </h3>
 
-                    <p className="mt-2 line-clamp-2 min-h-10 text-sm text-gray-500">
+                    <p className="mt-2 line-clamp-2 min-h-10 text-sm text-gray-500 dark:text-muted-foreground">
                       {service.description || "Professional home service."}
                     </p>
 
-                    <p className="mt-4 text-xs text-gray-500">
+                    <p className="mt-4 text-xs text-gray-500 dark:text-muted-foreground">
                       Starting from
                     </p>
 
-                    <p className="text-xl font-bold text-green-700">
+                    <p className="text-xl font-bold text-green-700 dark:text-green-400">
                       ৳{Number(service.basePrice).toLocaleString("en-BD")}
                     </p>
 
@@ -329,11 +329,11 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="font-semibold text-green-600">WHY CHOOSE US</p>
+            <p className="font-semibold text-green-600 dark:text-green-400">WHY CHOOSE US</p>
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">
               Making Home Services Easier and More Reliable
             </h2>
-            <p className="mt-5 leading-7 text-gray-600">
+            <p className="mt-5 leading-7 text-gray-600 dark:text-muted-foreground">
               Connect with service professionals and manage your
               home service requests through one convenient platform.
             </p>
@@ -348,7 +348,7 @@ export default function HomePage() {
                 <div key={item} className="flex items-center gap-3">
                   <CheckCircle2
                     size={20}
-                    className="text-green-600"
+                    className="text-green-600 dark:text-green-400"
                   />
                   <span className="font-medium">{item}</span>
                 </div>
@@ -364,10 +364,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-green-50 py-20">
+      <section className="bg-green-50 dark:bg-green-500/15 py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="text-center">
-            <p className="font-semibold text-green-600">SIMPLE PROCESS</p>
+            <p className="font-semibold text-green-600 dark:text-green-400">SIMPLE PROCESS</p>
             <h2 className="mt-2 text-3xl font-bold">
               How It Works
             </h2>
@@ -393,15 +393,15 @@ export default function HomePage() {
             ].map((step) => (
               <div
                 key={step.number}
-                className="rounded-2xl bg-white p-8 text-center shadow-sm"
+                className="rounded-2xl bg-white dark:bg-card p-8 text-center shadow-sm"
               >
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-100 text-2xl font-bold text-green-700">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-100 dark:bg-green-500/20 text-2xl font-bold text-green-700 dark:text-green-400">
                   {step.number}
                 </div>
                 <h3 className="mt-6 text-xl font-bold">
                   {step.title}
                 </h3>
-                <p className="mt-3 leading-7 text-gray-500">
+                <p className="mt-3 leading-7 text-gray-500 dark:text-muted-foreground">
                   {step.description}
                 </p>
               </div>
@@ -421,7 +421,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/services"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 font-bold text-green-700 hover:bg-green-50"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white dark:bg-card px-7 py-3.5 font-bold text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-500/15"
           >
             Browse Services
             <ArrowRight size={18} />

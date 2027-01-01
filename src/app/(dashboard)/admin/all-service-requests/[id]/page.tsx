@@ -330,7 +330,7 @@ useEffect(() => {
             )}
 
             {assignSuccess && (
-              <p className="text-sm text-green-600">{assignSuccess}</p>
+              <p className="text-sm text-green-600 dark:text-green-400">{assignSuccess}</p>
             )}
           </div>
         )}

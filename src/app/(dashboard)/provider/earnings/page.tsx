@@ -38,7 +38,7 @@ const statusOptions = ["ALL", "SUCCESS", "PENDING", "FAILED", "CANCELLED"];
 function getStatusStyle(status: string) {
   switch (status) {
     case "SUCCESS":
-      return "bg-green-500/10 text-green-600 border-green-500/20";
+      return "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20";
     case "PENDING":
       return "bg-yellow-500/10 text-yellow-600 border-yellow-500/20";
     case "FAILED":

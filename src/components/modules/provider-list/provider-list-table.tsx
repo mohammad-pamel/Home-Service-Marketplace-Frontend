@@ -89,8 +89,8 @@ export default function ProviderListTable() {
         <span
           className={
             provider.isVerified
-              ? "rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700"
-              : "rounded-full bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-700"
+              ? "rounded-full bg-green-100 dark:bg-green-500/20 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400"
+              : "rounded-full bg-yellow-100 dark:bg-yellow-500/15 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-400"
           }
         >
           {provider.isVerified ? "Verified" : "Not verified"}
@@ -107,7 +107,7 @@ export default function ProviderListTable() {
             variant="outline"
             disabled={isUpdating}
             onClick={() => unverifyMutation.mutate(provider.id)}
-            className="border-red-200 bg-red-100 text-xs text-red-600 hover:bg-red-200"
+            className="border-red-200 dark:border-red-900/50 bg-red-100 dark:bg-red-500/15 text-xs text-red-600 hover:bg-red-200"
           >
             Unverify
           </Button>

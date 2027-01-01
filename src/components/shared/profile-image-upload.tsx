@@ -121,7 +121,7 @@ export default function ProfileImageUpload({
         )}
 
         {uploadMutation.isSuccess && (
-          <p className="text-sm text-green-600">
+          <p className="text-sm text-green-600 dark:text-green-400">
             Profile image updated successfully.
           </p>
         )}

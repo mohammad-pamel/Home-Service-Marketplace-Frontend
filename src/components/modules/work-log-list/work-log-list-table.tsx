@@ -129,8 +129,8 @@ export function WorkLogListTable() {
         <span
           className={
             log.completedAt
-              ? "rounded-full bg-green-100 px-2 py-1 text-xs text-green-800"
-              : "rounded-full bg-yellow-100 px-2 py-1 text-xs text-yellow-800"
+              ? "rounded-full bg-green-100 dark:bg-green-500/20 px-2 py-1 text-xs text-green-800 dark:text-green-400"
+              : "rounded-full bg-yellow-100 dark:bg-yellow-500/15 px-2 py-1 text-xs text-yellow-800 dark:text-yellow-400"
           }
         >
           {log.completedAt ? "Completed" : "In Progress"}

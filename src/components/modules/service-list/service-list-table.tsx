@@ -282,7 +282,7 @@ export default function ServiceListTable() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Services</h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-muted-foreground">
             Manage your marketplace services.
           </p>
         </div>

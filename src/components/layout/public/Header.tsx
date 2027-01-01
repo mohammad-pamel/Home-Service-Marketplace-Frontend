@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 
 import Logo from "@/assests/svg/logo";
+import ThemeToggle from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { useGetMe, useLogout } from "@/hooks";
@@ -94,7 +95,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background shadow-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
         <Link
@@ -104,7 +105,7 @@ export default function Header() {
         >
           <Logo />
 
-          <span className="truncate text-base font-bold text-gray-900 sm:text-lg">
+          <span className="truncate text-base font-bold text-foreground sm:text-lg">
             Home Service Marketplace
           </span>
         </Link>
@@ -120,14 +121,14 @@ export default function Header() {
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-md px-3 py-2 text-sm font-medium transition-all lg:text-base ${
                   active
-                    ? "bg-green-50 text-green-700"
-                    : "text-gray-600 hover:bg-green-50 hover:text-green-700"
+                    ? "bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-400"
+                    : "text-muted-foreground hover:bg-green-50 hover:text-green-700 dark:hover:bg-green-500/15 dark:hover:text-green-400"
                 }`}
               >
                 {route.name}
 
                 {active && (
-                  <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-green-600" />
+                  <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-green-600 dark:bg-green-400" />
                 )}
               </Link>
             );
@@ -141,8 +142,8 @@ export default function Header() {
               }
               className={`rounded-md px-3 py-2 text-sm font-medium transition-all lg:text-base ${
                 pathname.startsWith(dashboardUrl)
-                  ? "bg-green-50 text-green-700"
-                  : "text-gray-600 hover:bg-green-50 hover:text-green-700"
+                  ? "bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-400"
+                  : "text-muted-foreground hover:bg-green-50 hover:text-green-700 dark:hover:bg-green-500/15 dark:hover:text-green-400"
               }`}
             >
               Dashboard
@@ -150,89 +151,93 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center md:flex">
-          {!isLoading && !data && (
-            <Button
-              variant="outline"
-              onClick={handleLoginNavigation}
-              disabled={isLoginLoading}
-              className="border-green-600 text-green-700 hover:bg-green-50"
-            >
-              {isLoginLoading ? (
-                <>
-                  <LoaderCircle className="mr-2 size-4 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                "Login"
-              )}
-            </Button>
-          )}
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
 
-          {!isLoading && data && (
-            <Button
-              onClick={handleLogout}
-              variant="destructive"
-              disabled={isLogoutLoading}
-            >
-              {isLogoutLoading ? (
-                <>
-                  <LoaderCircle className="mr-2 size-4 animate-spin" />
-                  Logging out...
-                </>
-              ) : (
-                "Logout"
-              )}
-            </Button>
-          )}
+          <div className="hidden items-center md:flex">
+            {!isLoading && !data && (
+              <Button
+                variant="outline"
+                onClick={handleLoginNavigation}
+                disabled={isLoginLoading}
+                className="border-green-600 text-green-700 hover:bg-green-50 dark:border-green-500 dark:text-green-400 dark:hover:bg-green-500/15"
+              >
+                {isLoginLoading ? (
+                  <>
+                    <LoaderCircle className="mr-2 size-4 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  "Login"
+                )}
+              </Button>
+            )}
+
+            {!isLoading && data && (
+              <Button
+                onClick={handleLogout}
+                variant="destructive"
+                disabled={isLogoutLoading}
+              >
+                {isLogoutLoading ? (
+                  <>
+                    <LoaderCircle className="mr-2 size-4 animate-spin" />
+                    Logging out...
+                  </>
+                ) : (
+                  "Logout"
+                )}
+              </Button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted md:hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16" />
+                <path d="M4 12h16" />
+                <path d="M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 md:hidden"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-        >
-          {isMenuOpen ? (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25"
-              height="25"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          ) : (
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25"
-              height="25"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 6h16" />
-              <path d="M4 12h16" />
-              <path d="M4 18h16" />
-            </svg>
-          )}
-        </button>
       </div>
 
       {isMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-4 shadow-md md:hidden">
+        <div className="border-t border-border bg-background px-4 py-4 shadow-md md:hidden">
           <nav className="flex flex-col gap-1">
 
             {routes.map((route) => {
@@ -246,15 +251,15 @@ export default function Header() {
                   aria-current={active ? "page" : undefined}
                   className={`rounded-md px-3 py-3 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-green-50 hover:text-green-700"
+                      ? "bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-400"
+                      : "text-foreground hover:bg-green-50 hover:text-green-700 dark:hover:bg-green-500/15 dark:hover:text-green-400"
                   }`}
                 >
                   <span className="flex items-center justify-between">
                     {route.name}
 
                     {active && (
-                      <span className="size-2 rounded-full bg-green-600" />
+                      <span className="size-2 rounded-full bg-green-600 dark:bg-green-400" />
                     )}
                   </span>
                 </Link>
@@ -270,15 +275,15 @@ export default function Header() {
                 }
                 className={`rounded-md px-3 py-3 text-sm font-medium transition-colors ${
                   pathname.startsWith(dashboardUrl)
-                    ? "bg-green-50 text-green-700"
-                    : "text-gray-700 hover:bg-green-50 hover:text-green-700"
+                    ? "bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-400"
+                    : "text-foreground hover:bg-green-50 hover:text-green-700 dark:hover:bg-green-500/15 dark:hover:text-green-400"
                 }`}
               >
                 <span className="flex items-center justify-between">
                   Dashboard
 
                   {pathname.startsWith(dashboardUrl) && (
-                    <span className="size-2 rounded-full bg-green-600" />
+                    <span className="size-2 rounded-full bg-green-600 dark:bg-green-400" />
                   )}
                 </span>
               </Link>
@@ -289,7 +294,7 @@ export default function Header() {
                 type="button"
                 onClick={handleLoginNavigation}
                 disabled={isLoginLoading}
-                className="mt-2 w-full bg-green-600 text-white hover:bg-green-700"
+                className="mt-2 w-full bg-green-600 text-white hover:bg-green-700 dark:bg-green-600 dark:hover:bg-green-500"
               >
                 {isLoginLoading ? (
                   <>

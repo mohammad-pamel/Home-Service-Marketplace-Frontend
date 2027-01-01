@@ -38,11 +38,11 @@ function formatAmount(value: number | string | undefined) {
 
 const statusStyles: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-700",
-  PAID: "bg-green-100 text-green-700",
-  SUCCESS: "bg-green-100 text-green-700",
-  COMPLETED: "bg-green-100 text-green-700",
-  FAILED: "bg-red-100 text-red-700",
-  CANCELLED: "bg-gray-100 text-gray-600",
+  PAID: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+  SUCCESS: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+  COMPLETED: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+  FAILED: "bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400",
+  CANCELLED: "bg-gray-100 dark:bg-muted text-gray-600 dark:text-muted-foreground",
   REFUNDED: "bg-purple-100 text-purple-700",
 };
 
@@ -233,7 +233,7 @@ export default function CustomerPaymentsPage() {
                     </p>
                     <span
                       className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                        statusStyles[status] ?? "bg-gray-100 text-gray-600"
+                        statusStyles[status] ?? "bg-gray-100 dark:bg-muted text-gray-600 dark:text-muted-foreground"
                       }`}
                     >
                       {status.replaceAll("_", " ")}

@@ -104,7 +104,7 @@ function renderInlineFormatting(text: string) {
     nodes.push(
       <strong
         key={`bold-${match.index}`}
-        className="font-semibold text-gray-900"
+        className="font-semibold text-gray-900 dark:text-foreground"
       >
         {match[1]}
       </strong>,
@@ -208,7 +208,7 @@ function FormattedAnswer({ content }: { content: string }) {
                 aria-hidden="true"
               />
             ) : (
-              <span className="shrink-0 font-semibold text-green-700">
+              <span className="shrink-0 font-semibold text-green-700 dark:text-green-400">
                 {block.marker}
               </span>
             )}
@@ -242,28 +242,28 @@ function ProviderCard({ provider }: { provider: ChatProvider }) {
   const hiddenCount = services.length - visibleServices.length;
 
   return (
-    <div className="w-full rounded-xl border border-green-100 bg-white p-3 shadow-xs">
+    <div className="w-full rounded-xl border border-green-100 dark:border-green-900/50 bg-white dark:bg-card p-3 shadow-xs">
       <div className="flex items-center gap-2.5">
         <span
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-semibold text-green-700"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-green-500/20 text-sm font-semibold text-green-700 dark:text-green-400"
           aria-hidden="true"
         >
           {initial}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-gray-900">{name}</p>
-          <p className="text-xs text-gray-500">
+          <p className="truncate text-sm font-semibold text-gray-900 dark:text-foreground">{name}</p>
+          <p className="text-xs text-gray-500 dark:text-muted-foreground">
             {experienceYears} {experienceYears === 1 ? "year" : "years"}{" "}
             experience
           </p>
         </div>
       </div>
 
-      <div className="mt-2.5 space-y-1.5 text-xs text-gray-600">
+      <div className="mt-2.5 space-y-1.5 text-xs text-gray-600 dark:text-muted-foreground">
         {serviceArea && (
           <p className="flex items-start gap-1.5">
             <MapPin
-              className="mt-0.5 size-3.5 shrink-0 text-green-600"
+              className="mt-0.5 size-3.5 shrink-0 text-green-600 dark:text-green-400"
               aria-hidden="true"
             />
             <span className="break-words">{serviceArea}</span>
@@ -271,7 +271,7 @@ function ProviderCard({ provider }: { provider: ChatProvider }) {
         )}
         <p className="flex items-start gap-1.5">
           <Clock
-            className="mt-0.5 size-3.5 shrink-0 text-green-600"
+            className="mt-0.5 size-3.5 shrink-0 text-green-600 dark:text-green-400"
             aria-hidden="true"
           />
           <span className="break-words">
@@ -287,13 +287,13 @@ function ProviderCard({ provider }: { provider: ChatProvider }) {
           {visibleServices.map((service) => (
             <span
               key={service}
-              className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-700"
+              className="rounded-full bg-green-50 dark:bg-green-500/15 px-2 py-0.5 text-[11px] font-medium text-green-700 dark:text-green-400"
             >
               {service}
             </span>
           ))}
           {hiddenCount > 0 && (
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">
+            <span className="rounded-full bg-gray-100 dark:bg-muted px-2 py-0.5 text-[11px] font-medium text-gray-600 dark:text-muted-foreground">
               +{hiddenCount} more
             </span>
           )}
@@ -445,7 +445,7 @@ function ChatSession() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="chat-widget-title"
-          className="mb-3 flex max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-green-100 bg-white shadow-2xl sm:w-96"
+          className="mb-3 flex max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-green-100 dark:border-green-900/50 bg-white dark:bg-card shadow-2xl sm:w-96"
         >
           <div className="flex items-center justify-between gap-3 bg-green-600 px-4 py-3 text-white">
             <div className="flex min-w-0 items-center gap-2.5">
@@ -502,7 +502,7 @@ function ChatSession() {
                   key={message.id}
                   className="flex flex-col items-start gap-2"
                 >
-                  <div className="w-full rounded-2xl rounded-tl-sm border border-green-100 bg-white px-3.5 py-2.5 text-sm text-gray-800 shadow-xs">
+                  <div className="w-full rounded-2xl rounded-tl-sm border border-green-100 dark:border-green-900/50 bg-white dark:bg-card px-3.5 py-2.5 text-sm text-gray-800 dark:text-foreground shadow-xs">
                     <FormattedAnswer content={message.content} />
                   </div>
 
@@ -522,7 +522,7 @@ function ChatSession() {
                           type="button"
                           onClick={() => void sendMessage(prompt)}
                           disabled={isPending}
-                          className="rounded-full border border-green-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-green-700 transition-colors hover:bg-green-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="rounded-full border border-green-200 dark:border-green-800 bg-white dark:bg-card px-3 py-1.5 text-left text-xs font-medium text-green-700 dark:text-green-400 transition-colors hover:bg-green-50 dark:hover:bg-green-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {prompt}
                         </button>
@@ -533,7 +533,7 @@ function ChatSession() {
                       <Link
                         href="/services"
                         onClick={() => closePanel(false)}
-                        className="inline-flex items-center gap-1 text-green-700 hover:underline"
+                        className="inline-flex items-center gap-1 text-green-700 dark:text-green-400 hover:underline"
                       >
                         Browse Services
                         <ArrowRight className="size-3" aria-hidden="true" />
@@ -542,7 +542,7 @@ function ChatSession() {
                         <Link
                           href="/customer/create-request"
                           onClick={() => closePanel(false)}
-                          className="inline-flex items-center gap-1 text-green-700 hover:underline"
+                          className="inline-flex items-center gap-1 text-green-700 dark:text-green-400 hover:underline"
                         >
                           Create Request
                           <ArrowRight className="size-3" aria-hidden="true" />
@@ -556,9 +556,9 @@ function ChatSession() {
 
             {isPending && (
               <div className="flex items-start">
-                <div className="flex max-w-[85%] items-center gap-2 rounded-2xl rounded-tl-sm border border-green-100 bg-white px-3.5 py-2.5 text-sm text-gray-600 shadow-xs">
+                <div className="flex max-w-[85%] items-center gap-2 rounded-2xl rounded-tl-sm border border-green-100 dark:border-green-900/50 bg-white dark:bg-card px-3.5 py-2.5 text-sm text-gray-600 dark:text-muted-foreground shadow-xs">
                   <Loader2
-                    className="size-4 animate-spin text-green-600"
+                    className="size-4 animate-spin text-green-600 dark:text-green-400"
                     aria-hidden="true"
                   />
                   <span aria-live="polite">Assistant is typing…</span>
@@ -569,19 +569,19 @@ function ChatSession() {
 
           <form
             onSubmit={handleSubmit}
-            className="shrink-0 border-t border-gray-100 bg-white p-3"
+            className="shrink-0 border-t border-gray-100 dark:border-border bg-white dark:bg-card p-3"
           >
             {errorMessage && (
               <div
                 role="alert"
-                className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+                className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-3 py-2 text-xs text-red-700 dark:text-red-400"
               >
                 <span className="break-words">{errorMessage}</span>
                 <button
                   type="button"
                   onClick={() => setErrorMessage(null)}
                   aria-label="Dismiss error"
-                  className="shrink-0 rounded p-0.5 text-red-500 hover:bg-red-100 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                  className="shrink-0 rounded p-0.5 text-red-500 hover:bg-red-100 dark:hover:bg-red-500/25 hover:text-red-700 dark:hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -603,7 +603,7 @@ function ChatSession() {
                   onKeyDown={handleInputKeyDown}
                   placeholder="Describe the service you need..."
                   disabled={isPending}
-                  className="max-h-32 w-full resize-none rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-500 focus:bg-white focus:ring-2 focus:ring-green-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                  className="max-h-32 w-full resize-none rounded-xl border border-gray-200 dark:border-border bg-gray-50 dark:bg-muted/30 px-3 py-2 text-sm text-gray-900 dark:text-foreground placeholder:text-gray-400 dark:placeholder:text-muted-foreground/70 focus:border-green-500 focus:bg-white dark:focus:bg-card focus:ring-2 focus:ring-green-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 />
               </div>
               <button
@@ -620,7 +620,7 @@ function ChatSession() {
               </button>
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-gray-400">
+            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-gray-400 dark:text-muted-foreground/70">
               <span>Enter to send · Shift+Enter for a new line</span>
               {input.length >= 800 && (
                 <span>

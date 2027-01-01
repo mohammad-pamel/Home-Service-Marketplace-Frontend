@@ -23,13 +23,13 @@ import type {
 import { Skeleton } from "@/components/ui/skeleton";
 
 const statusStyles: Record<ServiceRequestStatus, string> = {
-  PENDING: "bg-yellow-100 text-yellow-800",
+  PENDING: "bg-yellow-100 dark:bg-yellow-500/15 text-yellow-800 dark:text-yellow-400",
   MATCHED: "bg-blue-100 text-blue-800",
   ACCEPTED: "bg-indigo-100 text-indigo-800",
-  REJECTED: "bg-red-100 text-red-800",
-  CANCELLED: "bg-gray-100 text-gray-700",
+  REJECTED: "bg-red-100 dark:bg-red-500/15 text-red-800 dark:text-red-400",
+  CANCELLED: "bg-gray-100 dark:bg-muted text-gray-700 dark:text-foreground",
   IN_PROGRESS: "bg-purple-100 text-purple-800",
-  COMPLETED: "bg-green-100 text-green-800",
+  COMPLETED: "bg-green-100 dark:bg-green-500/20 text-green-800 dark:text-green-400",
 };
 
 function formatDate(value: string | null) {
@@ -383,7 +383,7 @@ export default function MyRequestsPage() {
                       type="button"
                       onClick={() => handleCancel(request)}
                       disabled={cancelMutation.isPending}
-                      className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-lg border border-red-200 dark:border-red-900/50 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50"
                     >
                       <XCircle className="h-4 w-4" />
                       {cancelMutation.isPending

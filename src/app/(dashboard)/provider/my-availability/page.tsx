@@ -336,7 +336,7 @@ export default function ProviderAvailabilityPage() {
 
                 <p
                   className={`mt-1 text-sm ${
-                    item.isAvailable ? "text-green-600" : "text-red-500"
+                    item.isAvailable ? "text-green-600 dark:text-green-400" : "text-red-500"
                   }`}
                 >
                   {item.isAvailable ? "Available" : "Unavailable"}

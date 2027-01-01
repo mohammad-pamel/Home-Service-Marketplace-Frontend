@@ -15,7 +15,7 @@ export default function PaymentFailedPage() {
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-10">
       <div className="w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-lg">
         <div className="flex flex-col items-center px-6 py-10 text-center">
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-red-100">
+          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
             <AlertTriangle className="h-12 w-12 text-red-600" />
           </div>
 

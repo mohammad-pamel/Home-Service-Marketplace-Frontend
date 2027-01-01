@@ -117,11 +117,11 @@ export default function ServicesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-white dark:bg-background text-gray-900 dark:text-foreground">
 
-      <section className="bg-green-50 py-14">
+      <section className="bg-green-50 dark:bg-green-500/15 py-14">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <p className="font-semibold text-green-600">
+          <p className="font-semibold text-green-600 dark:text-green-400">
             OUR SERVICES
           </p>
 
@@ -129,27 +129,27 @@ export default function ServicesPage() {
             Find the Right Service for Your Home
           </h1>
 
-          <p className="mt-4 max-w-2xl leading-7 text-gray-600">
+          <p className="mt-4 max-w-2xl leading-7 text-gray-600 dark:text-muted-foreground">
             Explore our available home services and choose
             the right solution for your needs.
           </p>
 
-          <div className="mt-7 flex max-w-2xl items-center gap-3 rounded-xl border bg-white px-4 py-3 shadow-sm">
-            <Search className="shrink-0 text-green-600" size={21} />
+          <div className="mt-7 flex max-w-2xl items-center gap-3 rounded-xl border bg-white dark:bg-card px-4 py-3 shadow-sm">
+            <Search className="shrink-0 text-green-600 dark:text-green-400" size={21} />
 
             <input
               type="search"
               value={search}
               onChange={(event) => changeSearch(event.target.value)}
               placeholder="Search services by name or description..."
-              className="w-full bg-transparent text-sm outline-none placeholder:text-gray-400"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-gray-400 dark:placeholder:text-muted-foreground/70"
             />
 
             {search && (
               <button
                 type="button"
                 onClick={() => changeSearch("")}
-                className="text-gray-400 hover:text-gray-700"
+                className="text-gray-400 dark:text-muted-foreground/70 hover:text-gray-700 dark:hover:text-foreground"
                 aria-label="Clear search"
               >
                 <X size={18} />
@@ -165,7 +165,7 @@ export default function ServicesPage() {
           <aside>
             <div className="rounded-2xl border p-5">
               <div className="flex items-center gap-2">
-                <Filter size={19} className="text-green-600" />
+                <Filter size={19} className="text-green-600 dark:text-green-400" />
                 <h2 className="font-bold">Categories</h2>
               </div>
 
@@ -175,7 +175,7 @@ export default function ServicesPage() {
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                       key={index}
-                      className="h-9 animate-pulse rounded-lg bg-gray-100"
+                      className="h-9 animate-pulse rounded-lg bg-gray-100 dark:bg-muted"
                     />
                   ))}
                 </div>
@@ -191,7 +191,7 @@ export default function ServicesPage() {
                     className={`w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
                       selectedCategory === "all"
                         ? "bg-green-600 text-white"
-                        : "text-gray-600 hover:bg-green-50 hover:text-green-700"
+                        : "text-gray-600 dark:text-muted-foreground hover:bg-green-50 dark:hover:bg-green-500/15 hover:text-green-700 dark:hover:text-green-400"
                     }`}
                   >
                     All Categories
@@ -207,7 +207,7 @@ export default function ServicesPage() {
                         className={`w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
                           selectedCategory === category.id
                             ? "bg-green-600 text-white"
-                            : "text-gray-600 hover:bg-green-50 hover:text-green-700"
+                            : "text-gray-600 dark:text-muted-foreground hover:bg-green-50 dark:hover:bg-green-500/15 hover:text-green-700 dark:hover:text-green-400"
                         }`}
                       >
                         {category.name}
@@ -225,7 +225,7 @@ export default function ServicesPage() {
                   Available Services
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-500 dark:text-muted-foreground">
                   {meta
                     ? `${meta.total} services found`
                     : "Explore our services"}
@@ -236,7 +236,7 @@ export default function ServicesPage() {
                 <button
                   type="button"
                   onClick={() => changeCategory("all")}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-green-600 hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-green-600 dark:text-green-400 hover:underline"
                 >
                   <X size={15} />
                   Clear category
@@ -250,16 +250,16 @@ export default function ServicesPage() {
                   <div
                     // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                     key={index}
-                    className="h-72 animate-pulse rounded-xl bg-gray-100"
+                    className="h-72 animate-pulse rounded-xl bg-gray-100 dark:bg-muted"
                   />
                 ))}
               </div>
             ) : servicesQuery.isError ? (
-              <div className="rounded-xl border border-red-200 p-8 text-center">
+              <div className="rounded-xl border border-red-200 dark:border-red-900/50 p-8 text-center">
                 <p className="font-semibold text-red-600">
                   Unable to load services.
                 </p>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-gray-500 dark:text-muted-foreground">
                   Please try again.
                 </p>
 
@@ -282,7 +282,7 @@ export default function ServicesPage() {
                   No Services Found
                 </h3>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-gray-500 dark:text-muted-foreground">
                   Try another search or select a different category.
                 </p>
 
@@ -303,17 +303,17 @@ export default function ServicesPage() {
                   {filteredServices.map((service) => (
                     <article
                       key={service.id}
-                      className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                      className="overflow-hidden rounded-xl border border-gray-100 dark:border-border bg-white dark:bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                     >
-                      <div className="flex h-40 items-center justify-center bg-green-50">
+                      <div className="flex h-40 items-center justify-center bg-green-50 dark:bg-green-500/15">
                         <Wrench
                           size={45}
-                          className="text-green-600"
+                          className="text-green-600 dark:text-green-400"
                         />
                       </div>
 
                       <div className="p-5">
-                        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                        <span className="rounded-full bg-green-100 dark:bg-green-500/20 px-3 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
                           {service.category?.name ?? "Home Service"}
                         </span>
 
@@ -321,24 +321,24 @@ export default function ServicesPage() {
                           {service.name}
                         </h3>
 
-                        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-6 text-gray-500">
+                        <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-6 text-gray-500 dark:text-muted-foreground">
                           {service.description ||
                             "Professional home service for your needs."}
                         </p>
 
                         {service.durationMinutes && (
-                          <p className="mt-3 flex items-center gap-2 text-xs text-gray-500">
+                          <p className="mt-3 flex items-center gap-2 text-xs text-gray-500 dark:text-muted-foreground">
                             <Clock size={15} />
                             {service.durationMinutes} minutes
                           </p>
                         )}
 
                         <div className="mt-4 border-t pt-4">
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-gray-500 dark:text-muted-foreground">
                             Starting from
                           </p>
 
-                          <p className="mt-1 text-xl font-bold text-green-700">
+                          <p className="mt-1 text-xl font-bold text-green-700 dark:text-green-400">
                             ৳{Number(service.basePrice).toLocaleString("en-BD")}
                           </p>
                         </div>
@@ -368,7 +368,7 @@ export default function ServicesPage() {
                       Previous
                     </button>
 
-                    <span className="text-sm font-medium text-gray-600">
+                    <span className="text-sm font-medium text-gray-600 dark:text-muted-foreground">
                       Page {meta?.page ?? page} of {totalPages}
                     </span>
 
@@ -385,7 +385,7 @@ export default function ServicesPage() {
                 )}
 
                 {selectedCategory !== "all" && (
-                  <p className="mt-8 text-center text-xs text-gray-500">
+                  <p className="mt-8 text-center text-xs text-gray-500 dark:text-muted-foreground">
                     Showing matching services on the current page.
                   </p>
                 )}

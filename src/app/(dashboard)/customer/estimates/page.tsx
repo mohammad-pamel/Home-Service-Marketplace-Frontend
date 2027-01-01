@@ -14,10 +14,10 @@ import CustomerEstimateCardSkeleton from "@/components/shared/customer-estimate-
 
 const statusStyles: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-700",
-  APPROVED: "bg-green-100 text-green-700",
-  REJECTED: "bg-red-100 text-red-700",
-  ACCEPTED: "bg-green-100 text-green-700",
-  EXPIRED: "bg-gray-100 text-gray-600",
+  APPROVED: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+  REJECTED: "bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400",
+  ACCEPTED: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+  EXPIRED: "bg-gray-100 dark:bg-muted text-gray-600 dark:text-muted-foreground",
 };
 
 function formatDate(value?: string | null) {
@@ -227,7 +227,7 @@ export default function CustomerEstimatesPage() {
 
                   <span
                     className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${
-                      statusStyles[status] ?? "bg-gray-100 text-gray-600"
+                      statusStyles[status] ?? "bg-gray-100 dark:bg-muted text-gray-600 dark:text-muted-foreground"
                     }`}
                   >
                     {status.replaceAll("_", " ")}

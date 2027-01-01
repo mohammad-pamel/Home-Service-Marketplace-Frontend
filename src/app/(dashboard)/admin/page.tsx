@@ -173,14 +173,14 @@ function formatDate(value: unknown) {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    COMPLETED: "bg-green-100 text-green-700",
-    SUCCESS: "bg-green-100 text-green-700",
+    COMPLETED: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
+    SUCCESS: "bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400",
     CONFIRMED: "bg-blue-100 text-blue-700",
     IN_PROGRESS: "bg-indigo-100 text-indigo-700",
-    PENDING: "bg-yellow-100 text-yellow-700",
-    FAILED: "bg-red-100 text-red-700",
-    CANCELLED: "bg-gray-100 text-gray-700",
-    REJECTED: "bg-red-100 text-red-700",
+    PENDING: "bg-yellow-100 dark:bg-yellow-500/15 text-yellow-700 dark:text-yellow-400",
+    FAILED: "bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400",
+    CANCELLED: "bg-gray-100 dark:bg-muted text-gray-700 dark:text-foreground",
+    REJECTED: "bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400",
   };
 
   return (

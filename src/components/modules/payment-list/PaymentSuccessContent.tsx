@@ -36,11 +36,11 @@ export default function PaymentSuccessPage() {
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-10">
       <div className="w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-lg">
         <div className="flex flex-col items-center px-6 py-10 text-center">
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle2 className="h-12 w-12 text-green-600" />
+          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-500/20">
+            <CheckCircle2 className="h-12 w-12 text-green-600 dark:text-green-400" />
           </div>
 
-          <h1 className="text-2xl font-bold text-green-600">
+          <h1 className="text-2xl font-bold text-green-600 dark:text-green-400">
             Payment Successful!
           </h1>
 

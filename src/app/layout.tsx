@@ -27,15 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
-      <Providers>
       <body className="min-h-full flex flex-col">
-        {children}
-        <Toaster></Toaster>
-        <ChatWidget />
-        </body>
-      </Providers>
+        <Providers>
+          {children}
+          <Toaster />
+          <ChatWidget />
+        </Providers>
+      </body>
     </html>
   );
 }

@@ -49,19 +49,19 @@ const faqs = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white text-gray-800">
+    <main className="min-h-screen bg-white dark:bg-background text-gray-800 dark:text-foreground">
 
-      <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50">
+      <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-green-950 dark:via-background dark:to-emerald-950">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center md:px-8 md:py-24">
-          <span className="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
+          <span className="inline-block rounded-full bg-green-100 dark:bg-green-500/20 px-4 py-2 text-sm font-semibold text-green-700 dark:text-green-400">
             Contact Us
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
-            We’re Here to <span className="text-green-600">Help You</span>
+          <h1 className="mt-6 text-4xl font-bold tracking-tight text-gray-900 dark:text-foreground md:text-5xl">
+            We’re Here to <span className="text-green-600 dark:text-green-400">Help You</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-gray-600">
+          <p className="mx-auto mt-6 max-w-2xl leading-8 text-gray-600 dark:text-muted-foreground">
             Have a question about our services, bookings or your account?
             Get in touch with us. We would love to hear from you.
           </p>
@@ -71,15 +71,15 @@ export default function ContactPage() {
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="font-semibold uppercase tracking-wider text-green-600">
+            <p className="font-semibold uppercase tracking-wider text-green-600 dark:text-green-400">
               Get in Touch
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold text-gray-900">
+            <h2 className="mt-3 text-3xl font-bold text-gray-900 dark:text-foreground">
               Let’s Talk About Your Needs
             </h2>
 
-            <p className="mt-5 leading-8 text-gray-600">
+            <p className="mt-5 leading-8 text-gray-600 dark:text-muted-foreground">
               Whether you need help finding a service, managing a booking or
               joining our platform as a provider, our team is ready to assist.
             </p>
@@ -92,27 +92,27 @@ export default function ContactPage() {
                   <a
                     key={item.title}
                     href={item.href}
-                    className="group flex items-center gap-5 rounded-2xl border border-gray-100 p-5 transition hover:border-green-200 hover:bg-green-50"
+                    className="group flex items-center gap-5 rounded-2xl border border-gray-100 dark:border-border p-5 transition hover:border-green-200 dark:hover:border-green-800 hover:bg-green-50 dark:hover:bg-green-500/15"
                   >
-                    <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-700">
+                    <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400">
                       <Icon size={25} />
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="font-bold text-gray-900">
+                      <h3 className="font-bold text-gray-900 dark:text-foreground">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="mt-1 text-sm text-gray-500 dark:text-muted-foreground">
                         {item.description}
                       </p>
-                      <p className="mt-2 break-all font-semibold text-green-700">
+                      <p className="mt-2 break-all font-semibold text-green-700 dark:text-green-400">
                         {item.value}
                       </p>
                     </div>
 
                     <ArrowRight
                       size={19}
-                      className="ml-auto shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-green-600"
+                      className="ml-auto shrink-0 text-gray-400 dark:text-muted-foreground/70 transition group-hover:translate-x-1 group-hover:text-green-600 dark:group-hover:text-green-400"
                     />
                   </a>
                 );
@@ -120,7 +120,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-green-700 p-8 text-white md:p-12">
+          <div className="rounded-3xl bg-green-700 dark:bg-green-900 p-8 text-white md:p-12">
             <div className="flex size-16 items-center justify-center rounded-2xl bg-white/15">
               <MessageCircle size={32} />
             </div>
@@ -169,13 +169,13 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-gray-50 py-20">
+      <section className="bg-gray-50 dark:bg-muted/30 py-20">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
           <div className="text-center">
-            <p className="font-semibold uppercase tracking-wider text-green-600">
+            <p className="font-semibold uppercase tracking-wider text-green-600 dark:text-green-400">
               FAQ
             </p>
-            <h2 className="mt-3 text-3xl font-bold text-gray-900">
+            <h2 className="mt-3 text-3xl font-bold text-gray-900 dark:text-foreground">
               Frequently Asked Questions
             </h2>
           </div>
@@ -184,12 +184,12 @@ export default function ContactPage() {
             {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm"
+                className="rounded-xl border border-gray-100 dark:border-border bg-white dark:bg-card p-6 shadow-sm"
               >
-                <h3 className="font-bold text-gray-900">
+                <h3 className="font-bold text-gray-900 dark:text-foreground">
                   {faq.question}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-600">
+                <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-muted-foreground">
                   {faq.answer}
                 </p>
               </div>
@@ -199,10 +199,10 @@ export default function ContactPage() {
       </section>
 
       <section className="px-5 py-16 text-center">
-        <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground md:text-3xl">
           Looking for a Home Service?
         </h2>
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 dark:text-muted-foreground">
           Explore our available services and find the help you need.
         </p>
         <Link

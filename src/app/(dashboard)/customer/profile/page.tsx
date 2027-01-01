@@ -191,7 +191,7 @@ export default function CustomerProfilePage() {
           )}
 
           {updateProfile.isSuccess && (
-            <p className="rounded-lg bg-green-500/10 px-3 py-2 text-sm text-green-700">
+            <p className="rounded-lg bg-green-500/10 px-3 py-2 text-sm text-green-700 dark:text-green-400">
               Profile updated successfully.
             </p>
           )}
